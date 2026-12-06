@@ -11,7 +11,7 @@
   <link rel="alternate" hreflang="en" href="https://sayemomer.github.io/?lang=en" />
   <link rel="alternate" hreflang="fr" href="https://sayemomer.github.io/?lang=fr" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400;8..60,600;8..60,700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700;900&display=swap" rel="stylesheet" />
   <style>
     /* ========== THEME (edit colours here) ========== */
     :root {
@@ -22,6 +22,7 @@
       --border: #e5e5e5;
       --accent: #9b1c1c;        /* the maroon link colour */
       --accent-soft: #fbeaea;
+      --pill-border: #f0caca;
       --tag-bg: #f3f3f3;
       --on-accent: #ffffff;
     }
@@ -33,6 +34,7 @@
       --border: #2e2e2e;
       --accent: #f08080;
       --accent-soft: #2a1717;
+      --pill-border: #4a2626;
       --tag-bg: #262626;
       --on-accent: #121212;
     }
@@ -49,21 +51,21 @@
       margin: 0;
       background: var(--bg);
       color: var(--text);
-      font-family: "Source Serif 4", Georgia, serif;
-      font-size: 17px;
-      line-height: 1.65;
+      font-family: "Lato", system-ui, -apple-system, "Segoe UI", sans-serif;
+      font-size: 16px;
+      line-height: 1.6;
       transition: background .2s, color .2s;
     }
     a { color: var(--accent); text-decoration: none; }
     a:hover { text-decoration: underline; }
 
     .layout {
-      max-width: 1120px;
+      max-width: 1100px;
       margin: 0 auto;
       padding: 40px 24px;
       display: grid;
-      grid-template-columns: 250px 1fr;
-      gap: 56px;
+      grid-template-columns: 240px 1fr;
+      gap: 52px;
     }
 
     /* ========== SIDEBAR ========== */
@@ -76,7 +78,6 @@
       background: var(--card);
       padding: 24px 20px;
       text-align: center;
-      font-family: "Inter", system-ui, sans-serif;
     }
     .icon-btn {
       position: absolute; top: 12px;
@@ -92,12 +93,11 @@
       display: flex; padding: 3px;
       background: var(--card); border: 1px solid var(--border);
       border-radius: 999px; box-shadow: 0 2px 8px rgba(0,0,0,.08);
-      font-family: "Inter", system-ui, sans-serif;
     }
     .lang-switch button {
       position: relative; z-index: 1;
       width: 44px; height: 30px; border: none; background: none; cursor: pointer;
-      font: 600 13px "Inter", system-ui, sans-serif; letter-spacing: .5px;
+      font: 700 13px "Lato", system-ui, sans-serif; letter-spacing: .5px;
       color: var(--muted); border-radius: 999px; transition: color .25s;
     }
     .lang-switch .knob {
@@ -108,6 +108,7 @@
     html[lang="fr"] .lang-switch .knob { transform: translateX(44px); }
     html[lang="en"] .lang-switch [data-lang="en"],
     html[lang="fr"] .lang-switch [data-lang="fr"] { color: var(--on-accent); }
+
     .avatar {
       width: 120px; height: 120px; border-radius: 50%;
       object-fit: cover; display: block; margin: 0 auto 14px;
@@ -118,17 +119,14 @@
       margin: 0 auto 14px; display: none;
       align-items: center; justify-content: center;
       background: var(--accent-soft); color: var(--accent);
-      font-size: 40px; font-weight: 600;
+      font-size: 40px; font-weight: 700;
     }
-    .sidebar h2 {
-      font-family: "Source Serif 4", serif;
-      margin: 0; font-size: 22px;
-    }
+    .sidebar h2 { margin: 0; font-size: 20px; font-weight: 900; }
     .sidebar .meta { font-size: 13px; color: var(--muted); line-height: 1.5; margin: 6px 0 16px; }
     .cv-btn {
       display: block; padding: 8px 12px; margin-bottom: 14px;
       border: 1px solid var(--accent); border-radius: 6px;
-      font-size: 14px; font-weight: 500;
+      font-size: 14px; font-weight: 700;
     }
     .cv-btn:hover { background: var(--accent-soft); text-decoration: none; }
     .socials { display: flex; justify-content: center; gap: 14px; margin-bottom: 18px; }
@@ -137,48 +135,88 @@
     .socials svg { width: 18px; height: 18px; fill: currentColor; }
     .nav { text-align: left; border-top: 1px solid var(--border); padding-top: 12px; }
     .nav a {
-      display: block; padding: 5px 10px; font-size: 14px;
+      display: block; padding: 4px 10px; font-size: 14px;
       color: var(--muted); border-left: 2px solid transparent;
     }
     .nav a:hover { color: var(--text); text-decoration: none; }
-    .nav a.active { color: var(--accent); border-left-color: var(--accent); background: var(--accent-soft); }
+    .nav a.active { color: var(--accent); border-left-color: var(--accent); background: var(--accent-soft); font-weight: 700; }
 
     /* ========== MAIN CONTENT ========== */
-    main section { padding-bottom: 36px; margin-bottom: 36px; border-bottom: 1px solid var(--border); }
+    main section { padding-bottom: 30px; margin-bottom: 30px; border-bottom: 1px solid var(--border); }
     main section:last-of-type { border-bottom: none; }
-    h1 { font-size: 34px; margin: 0 0 16px; }
-    h2 { font-size: 26px; margin: 0 0 14px; }
-    h3 { font-size: 18px; margin: 0 0 4px; }
+    h2 { font-size: 24px; font-weight: 900; margin: 0 0 14px; }
+    h3 { font-size: 16px; font-weight: 700; margin: 0 0 2px; }
     .muted { color: var(--muted); }
+    .greeting { font-size: 17px; }
 
-    .cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+    /* Interest pills */
+    .subhead { font-size: 18px; font-weight: 900; margin: 22px 0 10px; }
+    .pills { display: flex; flex-wrap: wrap; gap: 8px; }
+    .pill {
+      font-size: 14px; font-weight: 700; color: var(--accent);
+      background: var(--accent-soft); border: 1px solid var(--pill-border);
+      padding: 5px 14px; border-radius: 999px;
+    }
+
+    /* Updates */
+    .updates { list-style: none; margin: 0; padding: 0; max-height: 300px; overflow-y: auto; }
+    .updates li {
+      display: grid; grid-template-columns: 84px 1fr; gap: 14px;
+      padding: 9px 0; border-bottom: 1px dashed var(--border); font-size: 15px;
+    }
+    .updates li:last-child { border-bottom: none; }
+    .updates .date {
+      font-size: 12px; font-weight: 700; color: var(--accent);
+      background: var(--accent-soft); border-radius: 4px;
+      padding: 2px 6px; height: fit-content; text-align: center; white-space: nowrap;
+    }
+    .badge {
+      display: inline-block; font-size: 11px; font-weight: 700; text-transform: uppercase;
+      letter-spacing: .4px; color: var(--muted); border: 1px solid var(--border);
+      border-radius: 4px; padding: 0 5px; margin-right: 6px;
+    }
+
+    .cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
     .card {
       border: 1px solid var(--border); border-radius: 8px;
-      padding: 16px; background: var(--card); font-size: 15px;
+      padding: 14px 16px; background: var(--card); font-size: 14.5px;
     }
-    .card .icon { font-size: 26px; margin-bottom: 6px; }
+    .card .icon { font-size: 24px; margin-bottom: 4px; }
 
-    .item { margin-bottom: 22px; }
+    .item { margin-bottom: 20px; }
     .item-head { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
-    .item-head .when { font-family: "Inter", sans-serif; font-size: 13px; color: var(--muted); white-space: nowrap; }
-    .item .org { font-style: italic; color: var(--muted); font-size: 15px; }
-    .item ul { margin: 6px 0 0; padding-left: 20px; font-size: 15.5px; }
+    .item-head .when { font-size: 13px; color: var(--muted); white-space: nowrap; }
+    .item .org { font-style: italic; color: var(--muted); font-size: 14.5px; }
+    .item ul { margin: 6px 0 0; padding-left: 20px; font-size: 15px; }
     .item li { margin-bottom: 3px; }
+
+    /* Items with a logo (experience, education) */
+    .with-logo { display: grid; grid-template-columns: 44px 1fr; gap: 14px; }
+    .logo {
+      width: 44px; height: 44px; border-radius: 8px; border: 1px solid var(--border);
+      background: #ffffff; object-fit: contain; padding: 4px;
+    }
+    .logo-fallback {
+      width: 44px; height: 44px; border-radius: 8px; border: 1px solid var(--pill-border);
+      background: var(--accent-soft); color: var(--accent);
+      display: flex; align-items: center; justify-content: center;
+      font-weight: 900; font-size: 15px;
+    }
 
     .tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
     .tag {
-      font-family: "Inter", sans-serif; font-size: 12px;
+      font-size: 12px;
       background: var(--tag-bg); padding: 2px 8px; border-radius: 4px; color: var(--muted);
     }
-    .links { font-family: "Inter", sans-serif; font-size: 13px; margin-top: 6px; }
+    .links { font-size: 13px; margin-top: 6px; }
     .links a { margin-right: 12px; }
 
-    .skills { display: grid; grid-template-columns: 190px 1fr; gap: 8px 16px; font-size: 15.5px; }
-    .skills dt { font-weight: 600; }
+    .skills { display: grid; grid-template-columns: 190px 1fr; gap: 8px 16px; font-size: 15px; }
+    .skills dt { font-weight: 700; }
     .skills dd { margin: 0; }
 
     footer {
-      font-family: "Inter", sans-serif; font-size: 13px; color: var(--muted);
+      font-size: 13px; color: var(--muted);
       display: flex; justify-content: space-between; padding-top: 12px;
     }
 
@@ -207,7 +245,6 @@
   <aside class="sidebar">
     <button class="icon-btn theme-toggle" id="themeToggle" aria-label="Toggle dark mode">☾</button>
 
-    <!-- Put a square photo named photo.jpg next to this file -->
     <img class="avatar" src="photo.jpg" alt="Omer Sayem"
          onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
     <div class="avatar-fallback">OS</div>
@@ -218,9 +255,9 @@
       <span class="fr" lang="fr">Développeur en IA et apprentissage automatique<br />LLM · RAG · Vision par ordinateur<br />Montréal, Canada</span>
     </div>
 
-    <!-- CV files: cv.pdf (English). If you make a French CV, upload it as cv-fr.pdf -->
-    <a class="cv-btn en" href="Omer_Sayem_CV.pdf" target="_blank">📄 Curriculum vitae</a>
-    <a class="cv-btn fr" href="Omer_Sayem_CV.pdf" target="_blank" lang="fr">📄 Curriculum vitæ</a>
+    <!-- CV file: Omer_Sayem_CV.pdf. To update it, upload a new file with exactly the same name. -->
+    <a class="cv-btn en" href="Omer_Sayem_CV.pdf" target="_blank">Curriculum vitae</a>
+    <a class="cv-btn fr" href="Omer_Sayem_CV.pdf" target="_blank" lang="fr">Curriculum vitæ</a>
 
     <div class="socials">
       <a href="https://www.linkedin.com/in/omer-sayem" target="_blank" aria-label="LinkedIn">
@@ -230,7 +267,7 @@
         <svg viewBox="0 0 24 24"><path d="M12 .3a12 12 0 0 0-3.8 23.4c.6.1.8-.3.8-.6v-2c-3.3.7-4-1.6-4-1.6-.6-1.4-1.4-1.8-1.4-1.8-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.7-1.6-2.7-.3-5.5-1.3-5.5-6 0-1.2.5-2.3 1.3-3.1-.2-.4-.6-1.6.1-3.2 0 0 1-.3 3.3 1.2a11.5 11.5 0 0 1 6 0C17.3 4.7 18.3 5 18.3 5c.7 1.6.2 2.9.1 3.2.8.8 1.3 1.9 1.3 3.2 0 4.6-2.8 5.6-5.5 5.9.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A12 12 0 0 0 12 .3"/></svg>
       </a>
       <a href="https://www.instagram.com/sayemomer/" target="_blank" aria-label="Instagram">
-        <svg viewBox="0 0 24 24"><path d="M12 2.16c3.2 0 3.58.01 4.85.07 1.17.05 1.8.25 2.23.41.56.22.96.48 1.38.9.42.42.68.82.9 1.38.16.42.36 1.06.41 2.23.06 1.27.07 1.65.07 4.85s-.01 3.58-.07 4.85c-.05 1.17-.25 1.8-.41 2.23-.22.56-.48.96-.9 1.38-.42.42-.82.68-1.38.9-.42.16-1.06.36-2.23.41-1.27.06-1.65.07-4.85.07s-3.58-.01-4.85-.07c-1.17-.05-1.8-.25-2.23-.41a3.7 3.7 0 0 1-1.38-.9 3.7 3.7 0 0 1-.9-1.38c-.16-.42-.36-1.06-.41-2.23C2.17 15.58 2.16 15.2 2.16 12s.01-3.58.07-4.85c.05-1.17.25-1.8.41-2.23.22-.56.48-.96.9-1.38.42-.42.82-.68 1.38-.9.42-.16 1.060-.36 2.23-.41C8.42 2.17 8.8 2.16 12 2.16M12 0C8.74 0 8.33.01 7.05.07 5.78.13 4.9.33 4.14.63c-.79.3-1.46.72-2.12 1.38A5.86 5.86 0 0 0 .63 4.14C.33 4.9.13 5.78.07 7.05.01 8.33 0 8.74 0 12s.01 3.67.07 4.95c.06 1.27.26 2.15.56 2.91.3.79.72 1.46 1.38 2.12.66.66 1.33 1.08 2.12 1.38.76.3 1.64.5 2.91.56C8.33 23.99 8.74 24 12 24s3.67-.01 4.95-.07c1.27-.06 2.15-.26 2.91-.56a5.86 5.86 0 0 0 2.12-1.38 5.86 5.86 0 0 0 1.38-2.12c.3-.76.5-1.64.56-2.91.06-1.28.07-1.69.07-4.95s-.01-3.67-.07-4.95c-.06-1.27-.26-2.15-.56-2.91a5.86 5.86 0 0 0-1.38-2.12A5.86 5.86 0 0 0 19.86.63C19.1.33 18.22.13 16.95.07 15.67.01 15.26 0 12 0zm0 5.84a6.16 6.16 0 1 0 0 12.32 6.16 6.16 0 0 0 0-12.32zM12 16a4 4 0 1 1 0-8 4 4 0 0 1 0 8zm6.4-11.85a1.44 1.44 0 1 0 0 2.88 1.44 1.44 0 0 0 0-2.88z"/></svg>
+        <svg viewBox="0 0 24 24"><path d="M12 2.16c3.2 0 3.58.01 4.85.07 1.17.05 1.8.25 2.23.41.56.22.96.48 1.38.9.42.42.68.82.9 1.38.16.42.36 1.06.41 2.23.06 1.27.07 1.65.07 4.85s-.01 3.58-.07 4.85c-.05 1.17-.25 1.8-.41 2.23-.22.56-.48.96-.9 1.38-.42.42-.82.68-1.38.9-.42.16-1.06.36-2.23.41-1.27.06-1.65.07-4.85.07s-3.58-.01-4.85-.07c-1.17-.05-1.8-.25-2.23-.41a3.7 3.7 0 0 1-1.38-.9 3.7 3.7 0 0 1-.9-1.38c-.16-.42-.36-1.06-.41-2.23C2.17 15.58 2.16 15.2 2.16 12s.01-3.58.07-4.85c.05-1.17.25-1.8.41-2.23.22-.56.48-.96.9-1.38.42-.42.82-.68 1.38-.9.42-.16 1.06-.36 2.23-.41C8.42 2.17 8.8 2.16 12 2.16M12 0C8.74 0 8.33.01 7.05.07 5.78.13 4.9.33 4.14.63c-.79.3-1.46.72-2.12 1.38A5.86 5.86 0 0 0 .63 4.14C.33 4.9.13 5.78.07 7.05.01 8.33 0 8.74 0 12s.01 3.67.07 4.95c.06 1.27.26 2.15.56 2.91.3.79.72 1.46 1.38 2.12.66.66 1.33 1.08 2.12 1.38.76.3 1.64.5 2.91.56C8.33 23.99 8.74 24 12 24s3.67-.01 4.95-.07c1.27-.06 2.15-.26 2.91-.56a5.86 5.86 0 0 0 2.12-1.38 5.86 5.86 0 0 0 1.38-2.12c.3-.76.5-1.64.56-2.91.06-1.28.07-1.69.07-4.95s-.01-3.67-.07-4.95c-.06-1.27-.26-2.15-.56-2.91a5.86 5.86 0 0 0-1.38-2.12A5.86 5.86 0 0 0 19.86.63C19.1.33 18.22.13 16.95.07 15.67.01 15.26 0 12 0zm0 5.84a6.16 6.16 0 1 0 0 12.32 6.16 6.16 0 0 0 0-12.32zM12 16a4 4 0 1 1 0-8 4 4 0 0 1 0 8zm6.4-11.85a1.44 1.44 0 1 0 0 2.88 1.44 1.44 0 0 0 0-2.88z"/></svg>
       </a>
       <a href="mailto:sayemomer@gmail.com" aria-label="Email">
         <svg viewBox="0 0 24 24"><path d="M20 4H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2zm0 4.2-8 5-8-5V6l8 5 8-5v2.2z"/></svg>
@@ -239,12 +276,14 @@
 
     <nav class="nav" id="nav">
       <a href="#about"><span class="en">About</span><span class="fr">À propos</span></a>
+      <a href="#updates"><span class="en">Updates</span><span class="fr">Actualités</span></a>
       <a href="#focus"><span class="en">Focus</span><span class="fr">Expertise</span></a>
       <a href="#projects"><span class="en">Projects</span><span class="fr">Projets</span></a>
       <a href="#experience"><span class="en">Experience</span><span class="fr">Expérience</span></a>
       <a href="#education"><span class="en">Education</span><span class="fr">Formation</span></a>
       <a href="#skills"><span class="en">Skills</span><span class="fr">Compétences</span></a>
       <a href="#awards"><span class="en">Awards</span><span class="fr">Distinctions</span></a>
+      <a href="#hobbies"><span class="en">Hobbies</span><span class="fr">Loisirs</span></a>
       <a href="#contact"><span class="en">Contact</span><span class="fr">Contact</span></a>
     </nav>
   </aside>
@@ -254,28 +293,71 @@
 
     <!-- ===== ABOUT ===== -->
     <section id="about">
-      <h1>Omer Sayem</h1>
       <div class="en">
-        <p>I am an AI/ML engineer in Montreal with about four years of experience building production AI systems.
-          Most recently I was the <strong>Founding AI Engineer</strong> at BrandReview.AI, where I built an
-          LLM- and vision-based brand-compliance platform with a grounded RAG pipeline, LoRA post-training,
-          and vLLM serving.</p>
-        <p>I hold a Master of Applied Computer Science (AI/ML) from
-          <a href="https://www.concordia.ca" target="_blank">Concordia University</a>, where I was also a Teaching Assistant.</p>
-        <p>I care about systems that hold up under real user behaviour: <strong>reliable, observable, auditable and cost-aware</strong>,
-          not just accurate on a test set.</p>
+        <h2>About Me</h2>
+        <p class="greeting">Hi! I am <strong>Omer Sayem</strong>, an AI/ML engineer in Montreal. I earned a Master of Applied
+          Computer Science (AI/ML) from <a href="https://www.concordia.ca" target="_blank">Concordia University</a>, where I was also a Teaching Assistant.</p>
+        <p>I like turning messy, real-world problems into reliable AI systems that people can trust in production.
+          Over the last four years I have built LLM and RAG pipelines, vision-language models, and the evaluation and serving
+          infrastructure around them. Most recently I was the <strong>Founding AI Engineer</strong> at BrandReview.AI.</p>
+        <p>I care about systems that are <strong>reliable, observable, auditable and cost-aware</strong>, not just accurate on a test set.</p>
         <p class="muted">Open to AI/ML engineering roles in Montreal and Toronto.</p>
+
+        <div class="subhead">Interests</div>
+        <div class="pills">
+          <span class="pill">Large Language Models</span>
+          <span class="pill">Retrieval-Augmented Generation</span>
+          <span class="pill">Vision-Language Models</span>
+          <span class="pill">AI Agents</span>
+          <span class="pill">LLM Evaluation</span>
+          <span class="pill">Trustworthy AI</span>
+          <span class="pill">AI Security</span>
+        </div>
       </div>
       <div class="fr" lang="fr">
-        <p>Je suis développeur en IA et en apprentissage automatique à Montréal, avec environ quatre ans d’expérience
-          dans la conception de systèmes d’IA en production. Plus récemment, j’étais <strong>développeur IA fondateur</strong>
-          chez BrandReview.AI, où j’ai conçu une plateforme de conformité de marque reposant sur des LLM et la vision
-          par ordinateur, avec un pipeline RAG ancré dans les sources, un post-entraînement LoRA et un déploiement avec vLLM.</p>
-        <p>Je suis titulaire d’une maîtrise en informatique appliquée (IA et apprentissage automatique) de
+        <h2>À propos de moi</h2>
+        <p class="greeting">Bonjour ! Je suis <strong>Omer Sayem</strong>, développeur en IA et en apprentissage automatique à Montréal.
+          Je suis titulaire d’une maîtrise en informatique appliquée (IA et apprentissage automatique) de
           l’<a href="https://www.concordia.ca/fr.html" target="_blank">Université Concordia</a>, où j’ai aussi été auxiliaire d’enseignement.</p>
-        <p>Je conçois des systèmes qui tiennent la route face au comportement réel des utilisateurs :
-          <strong>fiables, observables, vérifiables et maîtrisés en coûts</strong>, et pas seulement précis sur un jeu de test.</p>
+        <p>J’aime transformer des problèmes concrets et complexes en systèmes d’IA fiables, dignes de confiance en production.
+          Depuis quatre ans, je conçois des pipelines LLM et RAG, des modèles vision-langage, ainsi que l’infrastructure
+          d’évaluation et de déploiement qui les entoure. Plus récemment, j’étais <strong>développeur IA fondateur</strong> chez BrandReview.AI.</p>
+        <p>Je conçois des systèmes <strong>fiables, observables, vérifiables et maîtrisés en coûts</strong>, et pas seulement précis sur un jeu de test.</p>
         <p class="muted">Ouvert aux postes en IA et en apprentissage automatique à Montréal et à Toronto.</p>
+
+        <div class="subhead">Centres d’intérêt</div>
+        <div class="pills">
+          <span class="pill">Grands modèles de langage</span>
+          <span class="pill">Génération augmentée par récupération</span>
+          <span class="pill">Modèles vision-langage</span>
+          <span class="pill">Agents IA</span>
+          <span class="pill">Évaluation des LLM</span>
+          <span class="pill">IA digne de confiance</span>
+          <span class="pill">Sécurité de l’IA</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== UPDATES =====
+         To add an update: copy one <li>...</li> line, paste it at the TOP of the list,
+         and change the date and text. Do it in both the English and French lists.
+         Badge ideas: Certification, Contribution, Award, Project, Talk, News -->
+    <section id="updates">
+      <div class="en">
+        <h2>Updates</h2>
+        <ul class="updates">
+          <li><span class="date">Dec 2026</span><span><span class="badge">News</span>Launched this website, now in English and French.</span></li>
+          <li><span class="date">2026</span><span><span class="badge">Award</span>Placed 3rd overall and won the Beginner Track at AtHackCTF 2026, Canada’s largest student Capture-the-Flag competition.</span></li>
+          <li><span class="date">Jan 2026</span><span><span class="badge">Project</span>Built a multi-agent AI immigration assistant with CrewAI at ConUHacks 2026.</span></li>
+        </ul>
+      </div>
+      <div class="fr" lang="fr">
+        <h2>Actualités</h2>
+        <ul class="updates">
+          <li><span class="date">déc. 2026</span><span><span class="badge">Nouvelle</span>Lancement de ce site, désormais en anglais et en français.</span></li>
+          <li><span class="date">2026</span><span><span class="badge">Prix</span>3<sup>e</sup> au classement général et gagnant du volet débutant à AtHackCTF 2026, la plus grande compétition étudiante de type « Capture the Flag » au Canada.</span></li>
+          <li><span class="date">janv. 2026</span><span><span class="badge">Projet</span>Conception d’un assistant en immigration multi-agents avec CrewAI à ConUHacks 2026.</span></li>
+        </ul>
       </div>
     </section>
 
@@ -394,79 +476,108 @@
       </div>
     </section>
 
-    <!-- ===== EXPERIENCE ===== -->
+    <!-- ===== EXPERIENCE =====
+         Logos load from Google's favicon service. If a logo fails, a letter badge is shown instead. -->
     <section id="experience">
       <div class="en">
         <h2>Experience</h2>
 
-        <div class="item">
-          <div class="item-head"><h3>Founding AI Engineer</h3><span class="when">Aug 2025 – Mar 2026</span></div>
-          <div class="org">BrandReview.AI · Montreal</div>
-          <ul>
-            <li>Production RAG: E5 + BM25 retrieval with Reciprocal Rank Fusion, cross-encoder reranking, LLM-as-judge citation checks.</li>
-            <li>30-sample ground-truth benchmark across 4 dimensions: p50 latency 41s, $0.25 per image.</li>
-            <li>LoRA post-training of Qwen2.5-VL-3B; vLLM serving in FastAPI microservices.</li>
-          </ul>
+        <div class="item with-logo">
+          <div class="logo-fallback">B</div>
+          <div>
+            <div class="item-head"><h3>Founding AI Engineer</h3><span class="when">Aug 2025 – Mar 2026</span></div>
+            <div class="org">BrandReview.AI · Montreal</div>
+            <ul>
+              <li>Production RAG: E5 + BM25 retrieval with Reciprocal Rank Fusion, cross-encoder reranking, LLM-as-judge citation checks.</li>
+              <li>30-sample ground-truth benchmark across 4 dimensions: p50 latency 41s, $0.25 per image.</li>
+              <li>LoRA post-training of Qwen2.5-VL-3B; vLLM serving in FastAPI microservices.</li>
+            </ul>
+          </div>
         </div>
 
-        <div class="item">
-          <div class="item-head"><h3>Machine Learning Engineer</h3><span class="when">Dec 2020 – Nov 2021</span></div>
-          <div class="org">Markopolo.ai · Remote (San Francisco)</div>
-          <ul>
-            <li>Feedback classifier that improved sorting accuracy by 85% over a keyword baseline.</li>
-            <li>Serverless pipeline on AWS (Lambda, SQS, SNS, DynamoDB) handling 1M+ entries per minute.</li>
-          </ul>
+        <div class="item with-logo">
+          <img class="logo" src="https://www.google.com/s2/favicons?domain=markopolo.ai&sz=128" alt="Markopolo.ai"
+               onerror="this.outerHTML='<div class=&quot;logo-fallback&quot;>M</div>'" />
+          <div>
+            <div class="item-head"><h3>Machine Learning Engineer</h3><span class="when">Dec 2020 – Nov 2021</span></div>
+            <div class="org">Markopolo.ai · Remote (San Francisco)</div>
+            <ul>
+              <li>Feedback classifier that improved sorting accuracy by 85% over a keyword baseline.</li>
+              <li>Serverless pipeline on AWS (Lambda, SQS, SNS, DynamoDB) handling 1M+ entries per minute.</li>
+            </ul>
+          </div>
         </div>
 
-        <div class="item">
-          <div class="item-head"><h3>Software Engineer</h3><span class="when">Dec 2019 – Dec 2020</span></div>
-          <div class="org">OneThreadApp · Dhaka</div>
-          <ul>
-            <li>Elasticsearch search service, about 70% faster than MongoDB document search.</li>
-            <li>Log monitoring with Logstash and Kibana; Node.js/TypeScript APIs.</li>
-          </ul>
+        <div class="item with-logo">
+          <img class="logo" src="https://www.google.com/s2/favicons?domain=onethreadapp.com&sz=128" alt="OneThreadApp"
+               onerror="this.outerHTML='<div class=&quot;logo-fallback&quot;>O</div>'" />
+          <div>
+            <div class="item-head"><h3>Software Engineer</h3><span class="when">Dec 2019 – Dec 2020</span></div>
+            <div class="org">OneThreadApp · Dhaka</div>
+            <ul>
+              <li>Elasticsearch search service, about 70% faster than MongoDB document search.</li>
+              <li>Log monitoring with Logstash and Kibana; Node.js/TypeScript APIs.</li>
+            </ul>
+          </div>
         </div>
 
-        <div class="item">
-          <div class="item-head"><h3>Junior Software Engineer</h3><span class="when">Feb 2019 – Jul 2019</span></div>
-          <div class="org">Prolific Analytics · Dhaka</div>
+        <div class="item with-logo">
+          <div class="logo-fallback">P</div>
+          <div>
+            <div class="item-head"><h3>Junior Software Engineer</h3><span class="when">Feb 2019 – Jul 2019</span></div>
+            <div class="org">Prolific Analytics · Dhaka</div>
+          </div>
         </div>
       </div>
 
       <div class="fr" lang="fr">
         <h2>Expérience</h2>
 
-        <div class="item">
-          <div class="item-head"><h3>Développeur IA fondateur</h3><span class="when">août 2025 – mars 2026</span></div>
-          <div class="org">BrandReview.AI · Montréal</div>
-          <ul>
-            <li>RAG en production : recherche E5 + BM25 avec fusion RRF (Reciprocal Rank Fusion), reclassement par cross-encodeur et vérification des citations par un LLM juge.</li>
-            <li>Banc d’essai de 30 échantillons annotés sur 4 dimensions : latence p50 de 41 s, coût de 0,25 $ par image.</li>
-            <li>Post-entraînement LoRA de Qwen2.5-VL-3B; déploiement vLLM dans des microservices FastAPI.</li>
-          </ul>
+        <div class="item with-logo">
+          <div class="logo-fallback">B</div>
+          <div>
+            <div class="item-head"><h3>Développeur IA fondateur</h3><span class="when">août 2025 – mars 2026</span></div>
+            <div class="org">BrandReview.AI · Montréal</div>
+            <ul>
+              <li>RAG en production : recherche E5 + BM25 avec fusion RRF (Reciprocal Rank Fusion), reclassement par cross-encodeur et vérification des citations par un LLM juge.</li>
+              <li>Banc d’essai de 30 échantillons annotés sur 4 dimensions : latence p50 de 41 s, coût de 0,25 $ par image.</li>
+              <li>Post-entraînement LoRA de Qwen2.5-VL-3B; déploiement vLLM dans des microservices FastAPI.</li>
+            </ul>
+          </div>
         </div>
 
-        <div class="item">
-          <div class="item-head"><h3>Développeur en apprentissage automatique</h3><span class="when">déc. 2020 – nov. 2021</span></div>
-          <div class="org">Markopolo.ai · À distance (San Francisco)</div>
-          <ul>
-            <li>Classificateur de commentaires clients améliorant la précision du tri de 85 % par rapport à une approche par mots-clés.</li>
-            <li>Pipeline sans serveur sur AWS (Lambda, SQS, SNS, DynamoDB) traitant plus d’un million d’entrées par minute.</li>
-          </ul>
+        <div class="item with-logo">
+          <img class="logo" src="https://www.google.com/s2/favicons?domain=markopolo.ai&sz=128" alt="Markopolo.ai"
+               onerror="this.outerHTML='<div class=&quot;logo-fallback&quot;>M</div>'" />
+          <div>
+            <div class="item-head"><h3>Développeur en apprentissage automatique</h3><span class="when">déc. 2020 – nov. 2021</span></div>
+            <div class="org">Markopolo.ai · À distance (San Francisco)</div>
+            <ul>
+              <li>Classificateur de commentaires clients améliorant la précision du tri de 85 % par rapport à une approche par mots-clés.</li>
+              <li>Pipeline sans serveur sur AWS (Lambda, SQS, SNS, DynamoDB) traitant plus d’un million d’entrées par minute.</li>
+            </ul>
+          </div>
         </div>
 
-        <div class="item">
-          <div class="item-head"><h3>Développeur logiciel</h3><span class="when">déc. 2019 – déc. 2020</span></div>
-          <div class="org">OneThreadApp · Dhaka</div>
-          <ul>
-            <li>Service de recherche Elasticsearch environ 70 % plus rapide que la recherche de documents MongoDB.</li>
-            <li>Surveillance des journaux avec Logstash et Kibana; API Node.js/TypeScript.</li>
-          </ul>
+        <div class="item with-logo">
+          <img class="logo" src="https://www.google.com/s2/favicons?domain=onethreadapp.com&sz=128" alt="OneThreadApp"
+               onerror="this.outerHTML='<div class=&quot;logo-fallback&quot;>O</div>'" />
+          <div>
+            <div class="item-head"><h3>Développeur logiciel</h3><span class="when">déc. 2019 – déc. 2020</span></div>
+            <div class="org">OneThreadApp · Dhaka</div>
+            <ul>
+              <li>Service de recherche Elasticsearch environ 70 % plus rapide que la recherche de documents MongoDB.</li>
+              <li>Surveillance des journaux avec Logstash et Kibana; API Node.js/TypeScript.</li>
+            </ul>
+          </div>
         </div>
 
-        <div class="item">
-          <div class="item-head"><h3>Développeur logiciel junior</h3><span class="when">févr. 2019 – juill. 2019</span></div>
-          <div class="org">Prolific Analytics · Dhaka</div>
+        <div class="item with-logo">
+          <div class="logo-fallback">P</div>
+          <div>
+            <div class="item-head"><h3>Développeur logiciel junior</h3><span class="when">févr. 2019 – juill. 2019</span></div>
+            <div class="org">Prolific Analytics · Dhaka</div>
+          </div>
         </div>
       </div>
     </section>
@@ -475,26 +586,42 @@
     <section id="education">
       <div class="en">
         <h2>Education & teaching</h2>
-        <div class="item">
-          <div class="item-head"><h3>Master of Applied Computer Science (AI/ML)</h3><span class="when">2023 – 2025</span></div>
-          <div class="org">Concordia University · Montreal</div>
-          <ul><li>Teaching Assistant: Object-Oriented Programming & Java (2024 – 2025).</li></ul>
+        <div class="item with-logo">
+          <img class="logo" src="https://www.google.com/s2/favicons?domain=concordia.ca&sz=128" alt="Concordia University"
+               onerror="this.outerHTML='<div class=&quot;logo-fallback&quot;>C</div>'" />
+          <div>
+            <div class="item-head"><h3>Master of Applied Computer Science (AI/ML)</h3><span class="when">2023 – 2025</span></div>
+            <div class="org">Concordia University · Montreal</div>
+            <ul><li>Teaching Assistant: Object-Oriented Programming & Java (2024 – 2025).</li></ul>
+          </div>
         </div>
-        <div class="item">
-          <div class="item-head"><h3>BSc, Computer Science & Software Engineering</h3><span class="when">2015 – 2019</span></div>
-          <div class="org">American International University – Bangladesh</div>
+        <div class="item with-logo">
+          <img class="logo" src="https://www.google.com/s2/favicons?domain=www.aiub.edu&sz=128" alt="AIUB"
+               onerror="this.outerHTML='<div class=&quot;logo-fallback&quot;>A</div>'" />
+          <div>
+            <div class="item-head"><h3>BSc, Computer Science & Software Engineering</h3><span class="when">2015 – 2019</span></div>
+            <div class="org">American International University – Bangladesh</div>
+          </div>
         </div>
       </div>
       <div class="fr" lang="fr">
         <h2>Formation et enseignement</h2>
-        <div class="item">
-          <div class="item-head"><h3>Maîtrise en informatique appliquée (IA et apprentissage automatique)</h3><span class="when">2023 – 2025</span></div>
-          <div class="org">Université Concordia · Montréal</div>
-          <ul><li>Auxiliaire d’enseignement : programmation orientée objet et Java (2024 – 2025).</li></ul>
+        <div class="item with-logo">
+          <img class="logo" src="https://www.google.com/s2/favicons?domain=concordia.ca&sz=128" alt="Université Concordia"
+               onerror="this.outerHTML='<div class=&quot;logo-fallback&quot;>C</div>'" />
+          <div>
+            <div class="item-head"><h3>Maîtrise en informatique appliquée (IA et apprentissage automatique)</h3><span class="when">2023 – 2025</span></div>
+            <div class="org">Université Concordia · Montréal</div>
+            <ul><li>Auxiliaire d’enseignement : programmation orientée objet et Java (2024 – 2025).</li></ul>
+          </div>
         </div>
-        <div class="item">
-          <div class="item-head"><h3>Baccalauréat en informatique et génie logiciel</h3><span class="when">2015 – 2019</span></div>
-          <div class="org">American International University – Bangladesh</div>
+        <div class="item with-logo">
+          <img class="logo" src="https://www.google.com/s2/favicons?domain=www.aiub.edu&sz=128" alt="AIUB"
+               onerror="this.outerHTML='<div class=&quot;logo-fallback&quot;>A</div>'" />
+          <div>
+            <div class="item-head"><h3>Baccalauréat en informatique et génie logiciel</h3><span class="when">2015 – 2019</span></div>
+            <div class="org">American International University – Bangladesh</div>
+          </div>
         </div>
       </div>
     </section>
@@ -509,6 +636,7 @@
           <dt>Retrieval</dt><dd>Qdrant, Elasticsearch, BM25, multilingual E5</dd>
           <dt>Backend & cloud</dt><dd>Python, FastAPI, Flask, Docker, AWS, PostgreSQL, MongoDB</dd>
           <dt>Other</dt><dd>Java, TypeScript, Node.js, React, GitLab CI/CD</dd>
+          <dt>Certifications</dt><dd>Vision Language Models Bootcamp; Fine-tuning & RL for LLMs (post-training); Agentic AI; AWS Machine Learning; Elastic Stack</dd>
           <dt>Languages</dt><dd>English (fluent), French (intermediate)</dd>
         </dl>
       </div>
@@ -520,6 +648,7 @@
           <dt>Recherche d’information</dt><dd>Qdrant, Elasticsearch, BM25, E5 multilingue</dd>
           <dt>Back-end et infonuagique</dt><dd>Python, FastAPI, Flask, Docker, AWS, PostgreSQL, MongoDB</dd>
           <dt>Autres</dt><dd>Java, TypeScript, Node.js, React, CI/CD GitLab</dd>
+          <dt>Certifications</dt><dd>Vision Language Models Bootcamp; Fine-tuning & RL for LLMs (post-entraînement); Agentic AI; AWS Machine Learning; Elastic Stack</dd>
           <dt>Langues</dt><dd>Anglais (courant), français (intermédiaire)</dd>
         </dl>
       </div>
@@ -539,6 +668,44 @@
         <div class="item">
           <div class="item-head"><h3>AtHackCTF 2026 : 3<sup>e</sup> au classement général, gagnant du volet débutant</h3><span class="when">2026</span></div>
           <div class="org">La plus grande compétition étudiante de type « Capture the Flag » au Canada</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== HOBBIES ===== -->
+    <section id="hobbies">
+      <div class="en">
+        <h2>Hobbies</h2>
+        <div class="cards">
+          <div class="card">
+            <h3>Capture the Flag</h3>
+            Security puzzles: web, forensics, reverse engineering and AI model attacks.
+          </div>
+          <div class="card">
+            <h3>Sports</h3>
+            Cricket, soccer and badminton, on the field and on the screen.
+          </div>
+          <div class="card">
+            <h3>Anime & theatre</h3>
+            Watching anime, and performing street and stage drama in my university's arts club.
+          </div>
+        </div>
+      </div>
+      <div class="fr" lang="fr">
+        <h2>Loisirs</h2>
+        <div class="cards">
+          <div class="card">
+            <h3>Capture the Flag</h3>
+            Énigmes de sécurité : Web, informatique judiciaire, rétro-ingénierie et attaques de modèles d’IA.
+          </div>
+          <div class="card">
+            <h3>Sports</h3>
+            Cricket, soccer et badminton, sur le terrain comme devant l’écran.
+          </div>
+          <div class="card">
+            <h3>Anime et théâtre</h3>
+            Les anime, et le théâtre de rue et de scène au sein du club d’arts de mon université.
+          </div>
         </div>
       </div>
     </section>

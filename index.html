@@ -170,6 +170,16 @@
       background: var(--accent-soft); border-radius: 4px;
       padding: 2px 6px; height: fit-content; text-align: center; white-space: nowrap;
     }
+    .updates li.flagged {
+      grid-template-columns: 1fr; background: var(--accent-soft);
+      border: 1px solid var(--pill-border); border-left: 4px solid var(--accent);
+      border-radius: 8px; padding: 10px 14px; margin-bottom: 6px; font-size: 15.5px;
+    }
+    .flag { font-weight: 900; color: var(--accent); margin-right: 6px; }
+    .cert-list .item { margin-bottom: 16px; }
+    .with-logo.compact { grid-template-columns: 44px 1fr; gap: 14px; margin-bottom: 16px; }
+    .with-logo.compact .logo, .with-logo.compact .logo-fallback { width: 44px; height: 44px; border-radius: 8px; padding: 4px; font-size: 15px; }
+    .with-logo.compact h3 { font-size: 15.5px; }
     .badge {
       display: inline-block; font-size: 11px; font-weight: 700; text-transform: uppercase;
       letter-spacing: .4px; color: var(--muted); border: 1px solid var(--border);
@@ -286,6 +296,8 @@
       <a href="#experience"><span class="en">Experience</span><span class="fr">Expérience</span></a>
       <a href="#education"><span class="en">Education</span><span class="fr">Formation</span></a>
       <a href="#skills"><span class="en">Skills</span><span class="fr">Compétences</span></a>
+      <a href="#certifications"><span class="en">Certifications</span><span class="fr">Certifications</span></a>
+      <a href="#languages"><span class="en">Languages</span><span class="fr">Langues</span></a>
       <a href="#awards"><span class="en">Awards</span><span class="fr">Distinctions</span></a>
       <a href="#hobbies"><span class="en">Hobbies</span><span class="fr">Loisirs</span></a>
       <a href="#contact"><span class="en">Contact</span><span class="fr">Contact</span></a>
@@ -299,13 +311,12 @@
     <section id="about">
       <div class="en">
         <h2>About Me</h2>
-        <p class="greeting">Hi! I am <strong>Omer Sayem</strong>, an AI/ML engineer in Montreal. I earned a Master of Applied
+        <p class="greeting">Hi / Bonjour! I am <strong>Omer Sayem</strong>, an AI/ML engineer in Montreal. I earned a Master of Applied
           Computer Science (AI/ML) from <a href="https://www.concordia.ca" target="_blank">Concordia University</a>, where I was also a Teaching Assistant.</p>
         <p>I like turning messy, real-world problems into reliable AI systems that people can trust in production.
           Over the last four years I have built LLM and RAG pipelines, vision-language models, and the evaluation and serving
           infrastructure around them. Most recently I was the <strong>Founding AI Engineer</strong> at BrandReview.AI.</p>
         <p>I care about systems that are <strong>reliable, observable, auditable and cost-aware</strong>, not just accurate on a test set.</p>
-        <p class="muted">Open to AI/ML engineering roles in Montreal and Toronto.</p>
 
         <div class="subhead">Interests</div>
         <div class="pills">
@@ -320,14 +331,13 @@
       </div>
       <div class="fr" lang="fr">
         <h2>À propos de moi</h2>
-        <p class="greeting">Bonjour ! Je suis <strong>Omer Sayem</strong>, développeur en IA et en apprentissage automatique à Montréal.
+        <p class="greeting">Bonjour / Hi ! Je suis <strong>Omer Sayem</strong>, développeur en IA et en apprentissage automatique à Montréal.
           Je suis titulaire d’une maîtrise en informatique appliquée (IA et apprentissage automatique) de
           l’<a href="https://www.concordia.ca/fr.html" target="_blank">Université Concordia</a>, où j’ai aussi été auxiliaire d’enseignement.</p>
         <p>J’aime transformer des problèmes concrets et complexes en systèmes d’IA fiables, dignes de confiance en production.
           Depuis quatre ans, je conçois des pipelines LLM et RAG, des modèles vision-langage, ainsi que l’infrastructure
           d’évaluation et de déploiement qui les entoure. Plus récemment, j’étais <strong>développeur IA fondateur</strong> chez BrandReview.AI.</p>
         <p>Je conçois des systèmes <strong>fiables, observables, vérifiables et maîtrisés en coûts</strong>, et pas seulement précis sur un jeu de test.</p>
-        <p class="muted">Ouvert aux postes en IA et en apprentissage automatique à Montréal et à Toronto.</p>
 
         <div class="subhead">Centres d’intérêt</div>
         <div class="pills">
@@ -350,17 +360,19 @@
       <div class="en">
         <h2>Updates</h2>
         <ul class="updates">
-          <li><span class="date">Dec 2026</span><span><span class="badge">News</span>Launched this website, now in English and French.</span></li>
-          <li><span class="date">2026</span><span><span class="badge">Award</span>Placed 3rd overall and won the Beginner Track at AtHackCTF 2026, Canada’s largest student Capture-the-Flag competition.</span></li>
-          <li><span class="date">Jan 2026</span><span><span class="badge">Project</span>Built a multi-agent AI immigration assistant with CrewAI at ConUHacks 2026.</span></li>
+          <li class="flagged"><span><span class="flag">Open to work</span>Looking for AI/ML engineering roles in Montreal and Toronto. <a href="mailto:sayemomer@gmail.com">Get in touch</a>.</span></li>
+          <li><span class="date">Dec 2026</span><span><span class="badge">Certification</span>Earned <a href="https://www.deeplearning.ai/accomplishments/c15ed9c3-1779-453a-a215-6dc9212b80e7" target="_blank">Agent Harness Engineering</a> from DeepLearning.AI.</span></li>
+          <li><span class="date">Mar 2026</span><span><span class="badge">Award</span>3rd place in the Beginner division at <a href="https://2026.athackctf.com/" target="_blank">@HACK 2026</a> with team WhatTheHack, and 9th of 120 teams overall.</span></li>
+          <li><span class="date">Jan 2026</span><span><span class="badge">Project</span>Built the <a href="https://devpost.com/software/ai-immigration-lawyer-agent" target="_blank">AI Immigration Lawyer Agent</a>, a multi-agent CrewAI system, at ConUHacks X.</span></li>
         </ul>
       </div>
       <div class="fr" lang="fr">
         <h2>Actualités</h2>
         <ul class="updates">
-          <li><span class="date">déc. 2026</span><span><span class="badge">Nouvelle</span>Lancement de ce site, désormais en anglais et en français.</span></li>
-          <li><span class="date">2026</span><span><span class="badge">Prix</span>3<sup>e</sup> au classement général et gagnant du volet débutant à AtHackCTF 2026, la plus grande compétition étudiante de type « Capture the Flag » au Canada.</span></li>
-          <li><span class="date">janv. 2026</span><span><span class="badge">Projet</span>Conception d’un assistant en immigration multi-agents avec CrewAI à ConUHacks 2026.</span></li>
+          <li class="flagged"><span><span class="flag">Disponible</span>À la recherche d’un poste en IA et en apprentissage automatique à Montréal ou à Toronto. <a href="mailto:sayemomer@gmail.com">Écrivez-moi</a>.</span></li>
+          <li><span class="date">déc. 2026</span><span><span class="badge">Certification</span>Obtention de la certification <a href="https://www.deeplearning.ai/accomplishments/c15ed9c3-1779-453a-a215-6dc9212b80e7" target="_blank">Agent Harness Engineering</a> de DeepLearning.AI.</span></li>
+          <li><span class="date">mars 2026</span><span><span class="badge">Prix</span>3<sup>e</sup> place dans la catégorie débutant à <a href="https://2026.athackctf.com/" target="_blank">@HACK 2026</a> avec l’équipe WhatTheHack, et 9<sup>e</sup> sur 120 équipes au classement général.</span></li>
+          <li><span class="date">janv. 2026</span><span><span class="badge">Projet</span>Conception de l’<a href="https://devpost.com/software/ai-immigration-lawyer-agent" target="_blank">AI Immigration Lawyer Agent</a>, un système multi-agents CrewAI, à ConUHacks X.</span></li>
         </ul>
       </div>
     </section>
@@ -425,13 +437,13 @@
         </div>
 
         <div class="item">
-          <div class="item-head"><h3>AI Immigration Assistant (multi-agent)</h3><span class="when">Jan 2026 · ConUHacks</span></div>
+          <div class="item-head"><h3>AI Immigration Lawyer Agent (multi-agent)</h3><span class="when">Jan 2026 · ConUHacks X</span></div>
           <ul>
             <li>CrewAI agents for CRS rules analysis and score calculation, with dynamic agent switching.</li>
             <li>Document ingestion with Landing.ai OCR and web grounding with Tavily.</li>
           </ul>
           <div class="tags"><span class="tag">CrewAI</span><span class="tag">FastAPI</span><span class="tag">React</span><span class="tag">MongoDB</span></div>
-          <div class="links"><a href="https://github.com/sayemomer" target="_blank">Code</a></div>
+          <div class="links"><a href="https://devpost.com/software/ai-immigration-lawyer-agent" target="_blank">Devpost</a><a href="https://github.com/sayemomer" target="_blank">Code</a></div>
         </div>
 
         <div class="item">
@@ -459,13 +471,13 @@
         </div>
 
         <div class="item">
-          <div class="item-head"><h3>Assistant en immigration (multi-agents)</h3><span class="when">janv. 2026 · ConUHacks</span></div>
+          <div class="item-head"><h3>AI Immigration Lawyer Agent (multi-agents)</h3><span class="when">janv. 2026 · ConUHacks X</span></div>
           <ul>
             <li>Agents CrewAI pour l’analyse des règles du Système de classement global (SCG) et le calcul du score, avec bascule dynamique entre agents.</li>
             <li>Ingestion de documents avec la ROC de Landing.ai et ancrage des réponses sur le Web avec Tavily.</li>
           </ul>
           <div class="tags"><span class="tag">CrewAI</span><span class="tag">FastAPI</span><span class="tag">React</span><span class="tag">MongoDB</span></div>
-          <div class="links"><a href="https://github.com/sayemomer" target="_blank">Code</a></div>
+          <div class="links"><a href="https://devpost.com/software/ai-immigration-lawyer-agent" target="_blank">Devpost</a><a href="https://github.com/sayemomer" target="_blank">Code</a></div>
         </div>
 
         <div class="item">
@@ -485,6 +497,20 @@
     <section id="experience">
       <div class="en">
         <h2>Experience</h2>
+
+        <div class="item with-logo">
+          <div class="logo-fallback">LC</div>
+          <div>
+            <div class="when-top">Present · Part-time</div>
+            <h3>AI Consultant</h3>
+            <div class="org">Le Champery Tremblant · Mont-Tremblant, Quebec</div>
+            <ul>
+              <li>Advise the owners of a bilingual short-term rental business on adopting AI, working hands-on with the team in a forward-deployed engineer style.</li>
+              <li>Set up and tested AI guest messaging that answers English- and French-speaking guests, and automated the delivery of door access codes.</li>
+              <li>Trained the team to use Claude professionally for sales and marketing content.</li>
+            </ul>
+          </div>
+        </div>
 
         <div class="item with-logo">
           <img class="logo" src="https://github.com/Brand-Review.png?size=200" alt="BrandReview.AI"
@@ -542,6 +568,20 @@
 
       <div class="fr" lang="fr">
         <h2>Expérience</h2>
+
+        <div class="item with-logo">
+          <div class="logo-fallback">LC</div>
+          <div>
+            <div class="when-top">En cours · Temps partiel</div>
+            <h3>Consultant en IA</h3>
+            <div class="org">Le Champery Tremblant · Mont-Tremblant (Québec)</div>
+            <ul>
+              <li>Accompagnement des propriétaires d’une entreprise de location à court terme bilingue dans l’adoption de l’IA, en travaillant directement avec l’équipe, à la manière d’un ingénieur déployé sur le terrain (forward-deployed).</li>
+              <li>Mise en place et tests d’une messagerie IA qui répond aux clients anglophones et francophones, et automatisation de l’envoi des codes d’accès aux portes.</li>
+              <li>Formation de l’équipe à l’utilisation professionnelle de Claude pour les ventes et le marketing.</li>
+            </ul>
+          </div>
+        </div>
 
         <div class="item with-logo">
           <img class="logo" src="https://github.com/Brand-Review.png?size=200" alt="BrandReview.AI"
@@ -656,8 +696,6 @@
           <dt>Retrieval</dt><dd>Qdrant, Elasticsearch, BM25, multilingual E5</dd>
           <dt>Backend & cloud</dt><dd>Python, FastAPI, Flask, Docker, AWS, PostgreSQL, MongoDB</dd>
           <dt>Other</dt><dd>Java, TypeScript, Node.js, React, GitLab CI/CD</dd>
-          <dt>Certifications</dt><dd>Vision Language Models Bootcamp; Fine-tuning & RL for LLMs (post-training); Agentic AI; AWS Machine Learning; Elastic Stack</dd>
-          <dt>Languages</dt><dd>English (fluent), French (intermediate)</dd>
         </dl>
       </div>
       <div class="fr" lang="fr">
@@ -668,9 +706,177 @@
           <dt>Recherche d’information</dt><dd>Qdrant, Elasticsearch, BM25, E5 multilingue</dd>
           <dt>Back-end et infonuagique</dt><dd>Python, FastAPI, Flask, Docker, AWS, PostgreSQL, MongoDB</dd>
           <dt>Autres</dt><dd>Java, TypeScript, Node.js, React, CI/CD GitLab</dd>
-          <dt>Certifications</dt><dd>Vision Language Models Bootcamp; Fine-tuning & RL for LLMs (post-entraînement); Agentic AI; AWS Machine Learning; Elastic Stack</dd>
-          <dt>Langues</dt><dd>Anglais (courant), français (intermédiaire)</dd>
         </dl>
+      </div>
+    </section>
+
+    <!-- ===== CERTIFICATIONS =====
+         To add one: copy an <div class="item with-logo compact">...</div> block, paste it at the top, and edit it.
+         Do it in both the English and French lists. -->
+    <section id="certifications">
+      <div class="en cert-list">
+        <h2>Certifications</h2>
+          <div class="item with-logo compact">
+            <img class="logo" src="https://www.google.com/s2/favicons?domain=deeplearning.ai&sz=128" alt="DeepLearning.AI"
+                 onerror="this.outerHTML='<div class=&quot;logo-fallback&quot;>D</div>'" />
+            <div>
+              <div class="item-head"><h3>Agent Harness Engineering</h3><span class="when">Dec 2026</span></div>
+              <div class="org">DeepLearning.AI · <a href="https://www.deeplearning.ai/accomplishments/c15ed9c3-1779-453a-a215-6dc9212b80e7" target="_blank">Show credential</a></div>
+            </div>
+          </div>
+          <div class="item with-logo compact">
+            <img class="logo" src="https://www.google.com/s2/favicons?domain=deeplearning.ai&sz=128" alt="DeepLearning.AI"
+                 onerror="this.outerHTML='<div class=&quot;logo-fallback&quot;>D</div>'" />
+            <div>
+              <div class="item-head"><h3>AI Agents for Image and Video Generation</h3><span class="when">May 2026</span></div>
+              <div class="org">DeepLearning.AI · <a href="https://learn.deeplearning.ai/accomplishments/c6614676-d18e-490a-bea1-739a70e86bdc" target="_blank">Show credential</a></div>
+            </div>
+          </div>
+          <div class="item with-logo compact">
+            <img class="logo" src="https://www.google.com/s2/favicons?domain=deeplearning.ai&sz=128" alt="DeepLearning.AI"
+                 onerror="this.outerHTML='<div class=&quot;logo-fallback&quot;>D</div>'" />
+            <div>
+              <div class="item-head"><h3>Fine-tuning & RL for LLMs: Intro to Post-training</h3><span class="when">Feb 2026</span></div>
+              <div class="org">DeepLearning.AI · <a href="https://learn.deeplearning.ai/certificates/e4005ac8-a075-4ba6-896c-a091a7fc6d6d" target="_blank">Show credential</a></div>
+            </div>
+          </div>
+          <div class="item with-logo compact">
+            <img class="logo" src="https://www.google.com/s2/favicons?domain=deeplearning.ai&sz=128" alt="DeepLearning.AI"
+                 onerror="this.outerHTML='<div class=&quot;logo-fallback&quot;>D</div>'" />
+            <div>
+              <div class="item-head"><h3>Design, Develop, and Deploy Multi-Agent Systems with CrewAI</h3><span class="when">Jan 2026</span></div>
+              <div class="org">DeepLearning.AI · <a href="https://learn.deeplearning.ai/certificates/d1d6375f-67f0-40d3-99ee-274580d7a26f" target="_blank">Show credential</a></div>
+            </div>
+          </div>
+          <div class="item with-logo compact">
+            <img class="logo" src="https://www.google.com/s2/favicons?domain=deeplearning.ai&sz=128" alt="DeepLearning.AI"
+                 onerror="this.outerHTML='<div class=&quot;logo-fallback&quot;>D</div>'" />
+            <div>
+              <div class="item-head"><h3>Agentic AI</h3><span class="when">Jan 2026</span></div>
+              <div class="org">DeepLearning.AI · <a href="https://learn.deeplearning.ai/certificates/1385898c-58db-4b51-8122-4a32008f686e" target="_blank">Show credential</a></div>
+            </div>
+          </div>
+          <div class="item with-logo compact">
+            <img class="logo" src="https://www.google.com/s2/favicons?domain=opencv.org&sz=128" alt="OpenCV University"
+                 onerror="this.outerHTML='<div class=&quot;logo-fallback&quot;>O</div>'" />
+            <div>
+              <div class="item-head"><h3>Vision Language Models (VLM) Bootcamp</h3><span class="when">Aug 2025</span></div>
+              <div class="org">OpenCV University · <a href="https://courses.opencv.org/certificates/d8d6d4dc921144efb3ff682a6ad86ec2" target="_blank">Show credential</a></div>
+            </div>
+          </div>
+          <div class="item with-logo compact">
+            <img class="logo" src="https://www.google.com/s2/favicons?domain=udacity.com&sz=128" alt="Udacity"
+                 onerror="this.outerHTML='<div class=&quot;logo-fallback&quot;>U</div>'" />
+            <div>
+              <div class="item-head"><h3>AWS Machine Learning</h3><span class="when">Oct 2021</span></div>
+              <div class="org">Udacity · <a href="https://confirm.udacity.com/DYFQFKSX" target="_blank">Show credential</a></div>
+            </div>
+          </div>
+          <div class="item with-logo compact">
+            <img class="logo" src="https://www.google.com/s2/favicons?domain=udemy.com&sz=128" alt="Udemy"
+                 onerror="this.outerHTML='<div class=&quot;logo-fallback&quot;>U</div>'" />
+            <div>
+              <div class="item-head"><h3>Elastic Stack</h3><span class="when">Mar 2020</span></div>
+              <div class="org">Udemy · <a href="https://udemy-certificate.s3.amazonaws.com/image/UC-ff71b432-1557-4b84-886c-0a50548c14ba.jpg" target="_blank">Show credential</a></div>
+            </div>
+          </div>
+      </div>
+      <div class="fr cert-list" lang="fr">
+        <h2>Certifications</h2>
+          <div class="item with-logo compact">
+            <img class="logo" src="https://www.google.com/s2/favicons?domain=deeplearning.ai&sz=128" alt="DeepLearning.AI"
+                 onerror="this.outerHTML='<div class=&quot;logo-fallback&quot;>D</div>'" />
+            <div>
+              <div class="item-head"><h3>Agent Harness Engineering</h3><span class="when">déc. 2026</span></div>
+              <div class="org">DeepLearning.AI · <a href="https://www.deeplearning.ai/accomplishments/c15ed9c3-1779-453a-a215-6dc9212b80e7" target="_blank">Voir le certificat</a></div>
+            </div>
+          </div>
+          <div class="item with-logo compact">
+            <img class="logo" src="https://www.google.com/s2/favicons?domain=deeplearning.ai&sz=128" alt="DeepLearning.AI"
+                 onerror="this.outerHTML='<div class=&quot;logo-fallback&quot;>D</div>'" />
+            <div>
+              <div class="item-head"><h3>AI Agents for Image and Video Generation</h3><span class="when">mai 2026</span></div>
+              <div class="org">DeepLearning.AI · <a href="https://learn.deeplearning.ai/accomplishments/c6614676-d18e-490a-bea1-739a70e86bdc" target="_blank">Voir le certificat</a></div>
+            </div>
+          </div>
+          <div class="item with-logo compact">
+            <img class="logo" src="https://www.google.com/s2/favicons?domain=deeplearning.ai&sz=128" alt="DeepLearning.AI"
+                 onerror="this.outerHTML='<div class=&quot;logo-fallback&quot;>D</div>'" />
+            <div>
+              <div class="item-head"><h3>Fine-tuning & RL for LLMs: Intro to Post-training</h3><span class="when">févr. 2026</span></div>
+              <div class="org">DeepLearning.AI · <a href="https://learn.deeplearning.ai/certificates/e4005ac8-a075-4ba6-896c-a091a7fc6d6d" target="_blank">Voir le certificat</a></div>
+            </div>
+          </div>
+          <div class="item with-logo compact">
+            <img class="logo" src="https://www.google.com/s2/favicons?domain=deeplearning.ai&sz=128" alt="DeepLearning.AI"
+                 onerror="this.outerHTML='<div class=&quot;logo-fallback&quot;>D</div>'" />
+            <div>
+              <div class="item-head"><h3>Design, Develop, and Deploy Multi-Agent Systems with CrewAI</h3><span class="when">janv. 2026</span></div>
+              <div class="org">DeepLearning.AI · <a href="https://learn.deeplearning.ai/certificates/d1d6375f-67f0-40d3-99ee-274580d7a26f" target="_blank">Voir le certificat</a></div>
+            </div>
+          </div>
+          <div class="item with-logo compact">
+            <img class="logo" src="https://www.google.com/s2/favicons?domain=deeplearning.ai&sz=128" alt="DeepLearning.AI"
+                 onerror="this.outerHTML='<div class=&quot;logo-fallback&quot;>D</div>'" />
+            <div>
+              <div class="item-head"><h3>Agentic AI</h3><span class="when">janv. 2026</span></div>
+              <div class="org">DeepLearning.AI · <a href="https://learn.deeplearning.ai/certificates/1385898c-58db-4b51-8122-4a32008f686e" target="_blank">Voir le certificat</a></div>
+            </div>
+          </div>
+          <div class="item with-logo compact">
+            <img class="logo" src="https://www.google.com/s2/favicons?domain=opencv.org&sz=128" alt="OpenCV University"
+                 onerror="this.outerHTML='<div class=&quot;logo-fallback&quot;>O</div>'" />
+            <div>
+              <div class="item-head"><h3>Vision Language Models (VLM) Bootcamp</h3><span class="when">août 2025</span></div>
+              <div class="org">OpenCV University · <a href="https://courses.opencv.org/certificates/d8d6d4dc921144efb3ff682a6ad86ec2" target="_blank">Voir le certificat</a></div>
+            </div>
+          </div>
+          <div class="item with-logo compact">
+            <img class="logo" src="https://www.google.com/s2/favicons?domain=udacity.com&sz=128" alt="Udacity"
+                 onerror="this.outerHTML='<div class=&quot;logo-fallback&quot;>U</div>'" />
+            <div>
+              <div class="item-head"><h3>AWS Machine Learning</h3><span class="when">oct. 2021</span></div>
+              <div class="org">Udacity · <a href="https://confirm.udacity.com/DYFQFKSX" target="_blank">Voir le certificat</a></div>
+            </div>
+          </div>
+          <div class="item with-logo compact">
+            <img class="logo" src="https://www.google.com/s2/favicons?domain=udemy.com&sz=128" alt="Udemy"
+                 onerror="this.outerHTML='<div class=&quot;logo-fallback&quot;>U</div>'" />
+            <div>
+              <div class="item-head"><h3>Elastic Stack</h3><span class="when">mars 2020</span></div>
+              <div class="org">Udemy · <a href="https://udemy-certificate.s3.amazonaws.com/image/UC-ff71b432-1557-4b84-886c-0a50548c14ba.jpg" target="_blank">Voir le certificat</a></div>
+            </div>
+          </div>
+      </div>
+    </section>
+
+    <!-- ===== LANGUAGES ===== -->
+    <section id="languages">
+      <div class="en">
+        <h2>Languages</h2>
+        <div class="item">
+          <div class="item-head"><h3>English</h3><span class="when">Professional working proficiency</span></div>
+        </div>
+        <div class="item">
+          <div class="item-head"><h3>French</h3><span class="when">Limited working proficiency · improving</span></div>
+          <ul>
+            <li>Level 5 francisation student (Quebec MIFI program) at Centre Pauline-Julien, Montreal.</li>
+            <li>Duolingo Score: 60 (Oct 2026).</li>
+          </ul>
+        </div>
+      </div>
+      <div class="fr" lang="fr">
+        <h2>Langues</h2>
+        <div class="item">
+          <div class="item-head"><h3>Anglais</h3><span class="when">Compétence professionnelle</span></div>
+        </div>
+        <div class="item">
+          <div class="item-head"><h3>Français</h3><span class="when">Compétence professionnelle limitée · en progression</span></div>
+          <ul>
+            <li>Élève en francisation de niveau 5 (programme du MIFI) au Centre Pauline-Julien, à Montréal.</li>
+            <li>Score Duolingo : 60 (oct. 2026).</li>
+          </ul>
+        </div>
       </div>
     </section>
 
@@ -679,15 +885,17 @@
       <div class="en">
         <h2>Awards</h2>
         <div class="item">
-          <div class="item-head"><h3>AtHackCTF 2026: 3rd overall, Beginner Track winner</h3><span class="when">2026</span></div>
-          <div class="org">Canada's largest student Capture-the-Flag competition</div>
+          <div class="item-head"><h3>@HACK 2026: 3rd place, Beginner division</h3><span class="when">Mar 2026</span></div>
+          <div class="org">Team WhatTheHack · 9th of 120 teams overall · Concordia University, Montreal</div>
+          <div class="links"><a href="https://2026.athackctf.com/" target="_blank">Event</a><a href="https://2026.athackctf.com/scoreboard.html" target="_blank">Scoreboard</a></div>
         </div>
       </div>
       <div class="fr" lang="fr">
         <h2>Distinctions</h2>
         <div class="item">
-          <div class="item-head"><h3>AtHackCTF 2026 : 3<sup>e</sup> au classement général, gagnant du volet débutant</h3><span class="when">2026</span></div>
-          <div class="org">La plus grande compétition étudiante de type « Capture the Flag » au Canada</div>
+          <div class="item-head"><h3>@HACK 2026 : 3<sup>e</sup> place, catégorie débutant</h3><span class="when">mars 2026</span></div>
+          <div class="org">Équipe WhatTheHack · 9<sup>e</sup> sur 120 équipes au classement général · Université Concordia, Montréal</div>
+          <div class="links"><a href="https://2026.athackctf.com/?lang=fr" target="_blank">Événement</a><a href="https://2026.athackctf.com/scoreboard.html" target="_blank">Classement</a></div>
         </div>
       </div>
     </section>

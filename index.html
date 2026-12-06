@@ -191,17 +191,21 @@
     .item li { margin-bottom: 3px; }
 
     /* Items with a logo (experience, education) */
-    .with-logo { display: grid; grid-template-columns: 44px 1fr; gap: 14px; }
+    .with-logo { display: grid; grid-template-columns: 64px 1fr; gap: 18px; margin-bottom: 26px; }
     .logo {
-      width: 44px; height: 44px; border-radius: 8px; border: 1px solid var(--border);
-      background: #ffffff; object-fit: contain; padding: 4px;
+      width: 64px; height: 64px; border-radius: 10px; border: 1px solid var(--border);
+      background: #ffffff; object-fit: contain; padding: 6px;
     }
     .logo-fallback {
-      width: 44px; height: 44px; border-radius: 8px; border: 1px solid var(--pill-border);
+      width: 64px; height: 64px; border-radius: 10px; border: 1px solid var(--pill-border);
       background: var(--accent-soft); color: var(--accent);
       display: flex; align-items: center; justify-content: center;
-      font-weight: 900; font-size: 15px;
+      font-weight: 900; font-size: 20px;
     }
+    .with-logo .when-top { font-size: 13px; color: var(--muted); }
+    .with-logo h3 { font-size: 17px; }
+    .with-logo .org { font-style: normal; font-size: 15px; }
+    .org a { color: var(--accent); }
 
     .tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
     .tag {
@@ -412,7 +416,7 @@
 
         <div class="item">
           <div class="item-head"><h3>AI Brand Compliance Platform</h3><span class="when">2025 – 2026</span></div>
-          <div class="org">BrandReview.AI</div>
+          <div class="org"><a href="https://github.com/Brand-Review" target="_blank">BrandReview.AI</a></div>
           <ul>
             <li>Checks logos, colours, fonts, layout and tone with YOLOv8, Qwen2.5-VL, CIEDE2000 and PaddleOCR (93% accuracy).</li>
             <li>Every decision is traceable to the rule, retrieved chunk and model version that produced it.</li>
@@ -446,7 +450,7 @@
 
         <div class="item">
           <div class="item-head"><h3>Plateforme de conformité de marque par IA</h3><span class="when">2025 – 2026</span></div>
-          <div class="org">BrandReview.AI</div>
+          <div class="org"><a href="https://github.com/Brand-Review" target="_blank">BrandReview.AI</a></div>
           <ul>
             <li>Vérifie les logos, les couleurs, les polices, la mise en page et le ton avec YOLOv8, Qwen2.5-VL, CIEDE2000 et PaddleOCR (précision de 93 %).</li>
             <li>Chaque décision est traçable jusqu’à la règle, l’extrait récupéré et la version du modèle qui l’ont produite.</li>
@@ -477,16 +481,18 @@
     </section>
 
     <!-- ===== EXPERIENCE =====
-         Logos load from Google's favicon service. If a logo fails, a letter badge is shown instead. -->
+         Logos load from each organisation's website, GitHub or LinkedIn. If a logo fails, a letter badge is shown instead. -->
     <section id="experience">
       <div class="en">
         <h2>Experience</h2>
 
         <div class="item with-logo">
-          <div class="logo-fallback">B</div>
+          <img class="logo" src="https://github.com/Brand-Review.png?size=200" alt="BrandReview.AI"
+               onerror="this.outerHTML='<div class=&quot;logo-fallback&quot;>B</div>'" />
           <div>
-            <div class="item-head"><h3>Founding AI Engineer</h3><span class="when">Aug 2025 – Mar 2026</span></div>
-            <div class="org">BrandReview.AI · Montreal</div>
+            <div class="when-top">Aug 2025 – Mar 2026</div>
+            <h3>Founding AI Engineer</h3>
+            <div class="org"><a href="https://github.com/Brand-Review" target="_blank">BrandReview.AI</a> · Montreal</div>
             <ul>
               <li>Production RAG: E5 + BM25 retrieval with Reciprocal Rank Fusion, cross-encoder reranking, LLM-as-judge citation checks.</li>
               <li>30-sample ground-truth benchmark across 4 dimensions: p50 latency 41s, $0.25 per image.</li>
@@ -499,8 +505,9 @@
           <img class="logo" src="https://www.google.com/s2/favicons?domain=markopolo.ai&sz=128" alt="Markopolo.ai"
                onerror="this.outerHTML='<div class=&quot;logo-fallback&quot;>M</div>'" />
           <div>
-            <div class="item-head"><h3>Machine Learning Engineer</h3><span class="when">Dec 2020 – Nov 2021</span></div>
-            <div class="org">Markopolo.ai · Remote (San Francisco)</div>
+            <div class="when-top">Dec 2020 – Nov 2021</div>
+            <h3>Machine Learning Engineer</h3>
+            <div class="org"><a href="https://markopolo.ai" target="_blank">Markopolo.ai</a> · Remote (San Francisco)</div>
             <ul>
               <li>Feedback classifier that improved sorting accuracy by 85% over a keyword baseline.</li>
               <li>Serverless pipeline on AWS (Lambda, SQS, SNS, DynamoDB) handling 1M+ entries per minute.</li>
@@ -512,8 +519,9 @@
           <img class="logo" src="https://www.google.com/s2/favicons?domain=onethreadapp.com&sz=128" alt="OneThreadApp"
                onerror="this.outerHTML='<div class=&quot;logo-fallback&quot;>O</div>'" />
           <div>
-            <div class="item-head"><h3>Software Engineer</h3><span class="when">Dec 2019 – Dec 2020</span></div>
-            <div class="org">OneThreadApp · Dhaka</div>
+            <div class="when-top">Dec 2019 – Dec 2020</div>
+            <h3>Software Engineer</h3>
+            <div class="org"><a href="https://onethreadapp.com" target="_blank">OneThreadApp</a> · Dhaka</div>
             <ul>
               <li>Elasticsearch search service, about 70% faster than MongoDB document search.</li>
               <li>Log monitoring with Logstash and Kibana; Node.js/TypeScript APIs.</li>
@@ -522,10 +530,12 @@
         </div>
 
         <div class="item with-logo">
-          <div class="logo-fallback">P</div>
+          <img class="logo" src="https://media.licdn.com/dms/image/v2/C510BAQGaBGMQia2vMA/company-logo_200_200/company-logo_200_200/0/1630611269283/prolificanalytics_logo?e=2147483647&v=beta&t=-TSxlnH2qPqbBZEcSGtO9kOivo920JZ3UwbWaKEiYRc" alt="Prolific Analytics"
+               onerror="this.outerHTML='<div class=&quot;logo-fallback&quot;>P</div>'" />
           <div>
-            <div class="item-head"><h3>Junior Software Engineer</h3><span class="when">Feb 2019 – Jul 2019</span></div>
-            <div class="org">Prolific Analytics · Dhaka</div>
+            <div class="when-top">Feb 2019 – Jul 2019</div>
+            <h3>Junior Software Engineer</h3>
+            <div class="org"><a href="https://www.linkedin.com/company/prolificanalytics" target="_blank">Prolific Analytics</a> · Dhaka</div>
           </div>
         </div>
       </div>
@@ -534,10 +544,12 @@
         <h2>Expérience</h2>
 
         <div class="item with-logo">
-          <div class="logo-fallback">B</div>
+          <img class="logo" src="https://github.com/Brand-Review.png?size=200" alt="BrandReview.AI"
+               onerror="this.outerHTML='<div class=&quot;logo-fallback&quot;>B</div>'" />
           <div>
-            <div class="item-head"><h3>Développeur IA fondateur</h3><span class="when">août 2025 – mars 2026</span></div>
-            <div class="org">BrandReview.AI · Montréal</div>
+            <div class="when-top">août 2025 – mars 2026</div>
+            <h3>Développeur IA fondateur</h3>
+            <div class="org"><a href="https://github.com/Brand-Review" target="_blank">BrandReview.AI</a> · Montréal</div>
             <ul>
               <li>RAG en production : recherche E5 + BM25 avec fusion RRF (Reciprocal Rank Fusion), reclassement par cross-encodeur et vérification des citations par un LLM juge.</li>
               <li>Banc d’essai de 30 échantillons annotés sur 4 dimensions : latence p50 de 41 s, coût de 0,25 $ par image.</li>
@@ -550,8 +562,9 @@
           <img class="logo" src="https://www.google.com/s2/favicons?domain=markopolo.ai&sz=128" alt="Markopolo.ai"
                onerror="this.outerHTML='<div class=&quot;logo-fallback&quot;>M</div>'" />
           <div>
-            <div class="item-head"><h3>Développeur en apprentissage automatique</h3><span class="when">déc. 2020 – nov. 2021</span></div>
-            <div class="org">Markopolo.ai · À distance (San Francisco)</div>
+            <div class="when-top">déc. 2020 – nov. 2021</div>
+            <h3>Développeur en apprentissage automatique</h3>
+            <div class="org"><a href="https://markopolo.ai" target="_blank">Markopolo.ai</a> · À distance (San Francisco)</div>
             <ul>
               <li>Classificateur de commentaires clients améliorant la précision du tri de 85 % par rapport à une approche par mots-clés.</li>
               <li>Pipeline sans serveur sur AWS (Lambda, SQS, SNS, DynamoDB) traitant plus d’un million d’entrées par minute.</li>
@@ -563,8 +576,9 @@
           <img class="logo" src="https://www.google.com/s2/favicons?domain=onethreadapp.com&sz=128" alt="OneThreadApp"
                onerror="this.outerHTML='<div class=&quot;logo-fallback&quot;>O</div>'" />
           <div>
-            <div class="item-head"><h3>Développeur logiciel</h3><span class="when">déc. 2019 – déc. 2020</span></div>
-            <div class="org">OneThreadApp · Dhaka</div>
+            <div class="when-top">déc. 2019 – déc. 2020</div>
+            <h3>Développeur logiciel</h3>
+            <div class="org"><a href="https://onethreadapp.com" target="_blank">OneThreadApp</a> · Dhaka</div>
             <ul>
               <li>Service de recherche Elasticsearch environ 70 % plus rapide que la recherche de documents MongoDB.</li>
               <li>Surveillance des journaux avec Logstash et Kibana; API Node.js/TypeScript.</li>
@@ -573,10 +587,12 @@
         </div>
 
         <div class="item with-logo">
-          <div class="logo-fallback">P</div>
+          <img class="logo" src="https://media.licdn.com/dms/image/v2/C510BAQGaBGMQia2vMA/company-logo_200_200/company-logo_200_200/0/1630611269283/prolificanalytics_logo?e=2147483647&v=beta&t=-TSxlnH2qPqbBZEcSGtO9kOivo920JZ3UwbWaKEiYRc" alt="Prolific Analytics"
+               onerror="this.outerHTML='<div class=&quot;logo-fallback&quot;>P</div>'" />
           <div>
-            <div class="item-head"><h3>Développeur logiciel junior</h3><span class="when">févr. 2019 – juill. 2019</span></div>
-            <div class="org">Prolific Analytics · Dhaka</div>
+            <div class="when-top">févr. 2019 – juill. 2019</div>
+            <h3>Développeur logiciel junior</h3>
+            <div class="org"><a href="https://www.linkedin.com/company/prolificanalytics" target="_blank">Prolific Analytics</a> · Dhaka</div>
           </div>
         </div>
       </div>
@@ -590,8 +606,9 @@
           <img class="logo" src="https://www.google.com/s2/favicons?domain=concordia.ca&sz=128" alt="Concordia University"
                onerror="this.outerHTML='<div class=&quot;logo-fallback&quot;>C</div>'" />
           <div>
-            <div class="item-head"><h3>Master of Applied Computer Science (AI/ML)</h3><span class="when">2023 – 2025</span></div>
-            <div class="org">Concordia University · Montreal</div>
+            <div class="when-top">2023 – 2025</div>
+            <h3>Master of Applied Computer Science (AI/ML)</h3>
+            <div class="org"><a href="https://www.concordia.ca" target="_blank">Concordia University</a> · Montreal</div>
             <ul><li>Teaching Assistant: Object-Oriented Programming & Java (2024 – 2025).</li></ul>
           </div>
         </div>
@@ -599,8 +616,9 @@
           <img class="logo" src="https://www.google.com/s2/favicons?domain=www.aiub.edu&sz=128" alt="AIUB"
                onerror="this.outerHTML='<div class=&quot;logo-fallback&quot;>A</div>'" />
           <div>
-            <div class="item-head"><h3>BSc, Computer Science & Software Engineering</h3><span class="when">2015 – 2019</span></div>
-            <div class="org">American International University – Bangladesh</div>
+            <div class="when-top">2015 – 2019</div>
+            <h3>BSc, Computer Science & Software Engineering</h3>
+            <div class="org"><a href="https://www.aiub.edu" target="_blank">American International University – Bangladesh</a></div>
           </div>
         </div>
       </div>
@@ -610,8 +628,9 @@
           <img class="logo" src="https://www.google.com/s2/favicons?domain=concordia.ca&sz=128" alt="Université Concordia"
                onerror="this.outerHTML='<div class=&quot;logo-fallback&quot;>C</div>'" />
           <div>
-            <div class="item-head"><h3>Maîtrise en informatique appliquée (IA et apprentissage automatique)</h3><span class="when">2023 – 2025</span></div>
-            <div class="org">Université Concordia · Montréal</div>
+            <div class="when-top">2023 – 2025</div>
+            <h3>Maîtrise en informatique appliquée (IA et apprentissage automatique)</h3>
+            <div class="org"><a href="https://www.concordia.ca/fr.html" target="_blank">Université Concordia</a> · Montréal</div>
             <ul><li>Auxiliaire d’enseignement : programmation orientée objet et Java (2024 – 2025).</li></ul>
           </div>
         </div>
@@ -619,8 +638,9 @@
           <img class="logo" src="https://www.google.com/s2/favicons?domain=www.aiub.edu&sz=128" alt="AIUB"
                onerror="this.outerHTML='<div class=&quot;logo-fallback&quot;>A</div>'" />
           <div>
-            <div class="item-head"><h3>Baccalauréat en informatique et génie logiciel</h3><span class="when">2015 – 2019</span></div>
-            <div class="org">American International University – Bangladesh</div>
+            <div class="when-top">2015 – 2019</div>
+            <h3>Baccalauréat en informatique et génie logiciel</h3>
+            <div class="org"><a href="https://www.aiub.edu" target="_blank">American International University – Bangladesh</a></div>
           </div>
         </div>
       </div>

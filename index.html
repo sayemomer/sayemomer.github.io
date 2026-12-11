@@ -92,6 +92,11 @@
     .grad-row img { display: block; width: 100%; height: 260px; object-fit: cover; border-radius: 8px; border: 1px solid var(--border); }
     .grad-row .diploma img { object-position: center 75%; }
     @media (max-width: 600px) { .grad-row { grid-template-columns: 1fr; } .grad-row img { height: auto; } }
+    .slide-strip { display: flex; gap: 10px; overflow-x: auto; padding: 4px 2px 8px; margin-top: 10px; scroll-snap-type: x mandatory; }
+    .slide-strip figure { margin: 0; flex: 0 0 260px; scroll-snap-align: start; }
+    .slide-strip img { display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: cover; border-radius: 6px; border: 1px solid var(--border); }
+    .slide-strip::-webkit-scrollbar { height: 6px; }
+    .slide-strip::-webkit-scrollbar-thumb { background: var(--pill-border); border-radius: 3px; }
     .photo-caption { font-size: 12.5px; color: var(--muted); margin-top: 4px; }
 
     @media (max-width: 1200px) {
@@ -622,6 +627,13 @@
             <li>Every decision is traceable to the rule, retrieved chunk and model version that produced it.</li>
           </ul>
           <div class="tags"><span class="tag">YOLOv8</span><span class="tag">Qwen2.5-VL</span><span class="tag">LoRA</span><span class="tag">vLLM</span><span class="tag">Qdrant</span></div>
+          <div class="subhead" style="font-size:14px;margin:14px 0 0">From the product pitch deck</div>
+          <div class="slide-strip">
+            <figure><a href="brandreview-cover.jpg" target="_blank"><img src="brandreview-cover.jpg" alt="Brand Review AI pitch deck cover slide" loading="lazy" /></a><figcaption class="photo-caption">Cover</figcaption></figure>
+            <figure><a href="brandreview-problem.jpg" target="_blank"><img src="brandreview-problem.jpg" alt="Slide: manual content review is error-prone, costly and slow" loading="lazy" /></a><figcaption class="photo-caption">The problem</figcaption></figure>
+            <figure><a href="brandreview-solution.jpg" target="_blank"><img src="brandreview-solution.jpg" alt="Slide: AI checks logo usage, fonts, colours, tone and grammar" loading="lazy" /></a><figcaption class="photo-caption">Our solution</figcaption></figure>
+            <figure><a href="brandreview-how-it-works.jpg" target="_blank"><img src="brandreview-how-it-works.jpg" alt="Slide: brand setup screen and AI compliance report with 83% overall match" loading="lazy" /></a><figcaption class="photo-caption">How it works</figcaption></figure>
+          </div>
         </div>
 
         <div class="item">
@@ -662,6 +674,13 @@
             <li>Chaque décision est traçable jusqu’à la règle, l’extrait récupéré et la version du modèle qui l’ont produite.</li>
           </ul>
           <div class="tags"><span class="tag">YOLOv8</span><span class="tag">Qwen2.5-VL</span><span class="tag">LoRA</span><span class="tag">vLLM</span><span class="tag">Qdrant</span></div>
+          <div class="subhead" style="font-size:14px;margin:14px 0 0">Extraits de la présentation du produit</div>
+          <div class="slide-strip">
+            <figure><a href="brandreview-cover.jpg" target="_blank"><img src="brandreview-cover.jpg" alt="Diapositive de couverture de Brand Review AI" loading="lazy" /></a><figcaption class="photo-caption">Couverture</figcaption></figure>
+            <figure><a href="brandreview-problem.jpg" target="_blank"><img src="brandreview-problem.jpg" alt="Diapositive : la révision manuelle du contenu est lente, coûteuse et sujette aux erreurs" loading="lazy" /></a><figcaption class="photo-caption">Le problème</figcaption></figure>
+            <figure><a href="brandreview-solution.jpg" target="_blank"><img src="brandreview-solution.jpg" alt="Diapositive : l’IA vérifie logos, polices, couleurs, ton et grammaire" loading="lazy" /></a><figcaption class="photo-caption">Notre solution</figcaption></figure>
+            <figure><a href="brandreview-how-it-works.jpg" target="_blank"><img src="brandreview-how-it-works.jpg" alt="Diapositive : configuration de la marque et rapport de conformité IA" loading="lazy" /></a><figcaption class="photo-caption">Fonctionnement</figcaption></figure>
+          </div>
         </div>
 
         <div class="item">

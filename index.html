@@ -87,6 +87,11 @@
     .photo-row figure { margin: 0; }
     .photo-row .award-photo { max-width: none; aspect-ratio: 4 / 3; object-fit: cover; }
     @media (max-width: 600px) { .photo-row { grid-template-columns: 1fr; } }
+    .grad-row { display: grid; grid-template-columns: 3fr 2fr; gap: 10px; max-width: 640px; margin-top: 10px; }
+    .grad-row figure { margin: 0; }
+    .grad-row img { display: block; width: 100%; height: 260px; object-fit: cover; border-radius: 8px; border: 1px solid var(--border); }
+    .grad-row .diploma img { object-position: center 75%; }
+    @media (max-width: 600px) { .grad-row { grid-template-columns: 1fr; } .grad-row img { height: auto; } }
     .photo-caption { font-size: 12.5px; color: var(--muted); margin-top: 4px; }
 
     @media (max-width: 1200px) {
@@ -687,6 +692,12 @@
             <h3>Master of Applied Computer Science (AI/ML)</h3>
             <div class="org"><a href="https://www.concordia.ca" target="_blank">Concordia University</a> · Montreal</div>
             <ul><li>Teaching Assistant: Object-Oriented Programming & Java (2024 – 2025).</li></ul>
+            <div class="grad-row">
+              <figure><a href="concordia-grad-2025.jpg" target="_blank"><img src="concordia-grad-2025.jpg" alt="Omer Sayem in graduation gown holding his Concordia diploma at convocation" loading="lazy" /></a>
+                <figcaption class="photo-caption">Convocation day at Concordia, October 2025.</figcaption></figure>
+              <figure class="diploma"><a href="concordia-diploma-2025.jpg" target="_blank"><img src="concordia-diploma-2025.jpg" alt="Concordia University diploma: Master of Applied Computer Science, awarded to Omer Sayem" loading="lazy" /></a>
+                <figcaption class="photo-caption">Master of Applied Computer Science diploma.</figcaption></figure>
+            </div>
           </div>
         </div>
         <div class="item with-logo">
@@ -709,6 +720,12 @@
             <h3>Maîtrise en informatique appliquée (IA et apprentissage automatique)</h3>
             <div class="org"><a href="https://www.concordia.ca/fr.html" target="_blank">Université Concordia</a> · Montréal</div>
             <ul><li>Auxiliaire d’enseignement : programmation orientée objet et Java (2024 – 2025).</li></ul>
+            <div class="grad-row">
+              <figure><a href="concordia-grad-2025.jpg" target="_blank"><img src="concordia-grad-2025.jpg" alt="Omer Sayem en toge, tenant son diplôme de Concordia à la collation des grades" loading="lazy" /></a>
+                <figcaption class="photo-caption">Collation des grades à Concordia, octobre 2025.</figcaption></figure>
+              <figure class="diploma"><a href="concordia-diploma-2025.jpg" target="_blank"><img src="concordia-diploma-2025.jpg" alt="Diplôme de l’Université Concordia : maîtrise en informatique appliquée, décerné à Omer Sayem" loading="lazy" /></a>
+                <figcaption class="photo-caption">Diplôme de maîtrise en informatique appliquée.</figcaption></figure>
+            </div>
           </div>
         </div>
         <div class="item with-logo">

@@ -97,6 +97,10 @@
     .slide-strip img { display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: cover; border-radius: 6px; border: 1px solid var(--border); }
     .slide-strip::-webkit-scrollbar { height: 6px; }
     .slide-strip::-webkit-scrollbar-thumb { background: var(--pill-border); border-radius: 3px; }
+    .card.wide { grid-column: 1 / -1; }
+    .skate-row { display: grid; grid-template-columns: 1fr 1.33fr 1fr; gap: 8px; margin-top: 10px; }
+    .skate-row img { display: block; width: 100%; height: 220px; object-fit: cover; border-radius: 6px; border: 1px solid var(--border); }
+    @media (max-width: 600px) { .skate-row { grid-template-columns: 1fr; } .skate-row img { height: auto; } }
     .photo-caption { font-size: 12.5px; color: var(--muted); margin-top: 4px; }
 
     @media (max-width: 1200px) {
@@ -1018,6 +1022,15 @@
             <h3>Anime & theatre</h3>
             Watching anime, and performing street and stage drama in my university's arts club.
           </div>
+          <div class="card wide">
+            <h3>Ice skating</h3>
+            I love skating, from Montreal's outdoor rinks under the winter lights to indoor sessions at the arena.
+            <div class="skate-row">
+              <a href="skating-night.jpg" target="_blank"><img src="skating-night.jpg" alt="Omer skating on an outdoor rink at night under string lights" loading="lazy" /></a>
+              <a href="skating-friends.jpg" target="_blank"><img src="skating-friends.jpg" alt="Omer with friends at an outdoor skating rink in winter" loading="lazy" /></a>
+              <a href="skating-rink.jpg" target="_blank"><img src="skating-rink.jpg" alt="Omer on the ice at an indoor arena" loading="lazy" /></a>
+            </div>
+          </div>
         </div>
       </div>
       <div class="fr" lang="fr">
@@ -1034,6 +1047,15 @@
           <div class="card">
             <h3>Anime et théâtre</h3>
             Les anime, et le théâtre de rue et de scène au sein du club d’arts de mon université.
+          </div>
+          <div class="card wide">
+            <h3>Patin à glace</h3>
+            J’adore patiner, des patinoires extérieures de Montréal sous les lumières d’hiver aux séances à l’aréna.
+            <div class="skate-row">
+              <a href="skating-night.jpg" target="_blank"><img src="skating-night.jpg" alt="Omer patine sur une patinoire extérieure, le soir, sous des guirlandes lumineuses" loading="lazy" /></a>
+              <a href="skating-friends.jpg" target="_blank"><img src="skating-friends.jpg" alt="Omer avec des amis à une patinoire extérieure en hiver" loading="lazy" /></a>
+              <a href="skating-rink.jpg" target="_blank"><img src="skating-rink.jpg" alt="Omer sur la glace dans un aréna" loading="lazy" /></a>
+            </div>
           </div>
         </div>
       </div>

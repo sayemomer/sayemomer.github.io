@@ -101,6 +101,8 @@
     .skate-row { display: grid; grid-template-columns: 1fr 1.33fr 1fr; gap: 8px; margin-top: 10px; }
     .skate-row img { display: block; width: 100%; height: 220px; object-fit: cover; border-radius: 6px; border: 1px solid var(--border); }
     @media (max-width: 600px) { .skate-row { grid-template-columns: 1fr; } .skate-row img { height: auto; } }
+    #focus .cards { grid-template-columns: repeat(2, 1fr); }
+    @media (max-width: 860px) { #focus .cards { grid-template-columns: 1fr; } }
     .photo-caption { font-size: 12.5px; color: var(--muted); margin-top: 4px; }
 
     @media (max-width: 1200px) {
@@ -446,6 +448,11 @@
             <h3>Evaluation & serving</h3>
             Ground-truth benchmarks with precision/recall, latency and cost tracking, served with vLLM and FastAPI.
           </div>
+          <div class="card">
+            <div class="icon">🛡️</div>
+            <h3>AI security</h3>
+            Thinking like an attacker about AI systems: tampered model files, malicious packages in the supply chain, and the platforms models run on. Sharpened through CTF competitions.
+          </div>
         </div>
       </div>
       <div class="fr" lang="fr">
@@ -465,6 +472,11 @@
             <div class="icon">📏</div>
             <h3>Évaluation et déploiement</h3>
             Bancs d’essai annotés avec suivi de la précision, du rappel, de la latence et des coûts; déploiement avec vLLM et FastAPI.
+          </div>
+          <div class="card">
+            <div class="icon">🛡️</div>
+            <h3>Sécurité de l’IA</h3>
+            Penser comme un attaquant face aux systèmes d’IA : fichiers de modèles altérés, paquets malveillants dans la chaîne d’approvisionnement et plateformes où tournent les modèles. Une approche affûtée en compétitions CTF.
           </div>
         </div>
       </div>

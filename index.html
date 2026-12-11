@@ -60,12 +60,36 @@
     a:hover { text-decoration: underline; }
 
     .layout {
-      max-width: 1100px;
+      max-width: 1440px;
       margin: 0 auto;
       padding: 40px 24px;
       display: grid;
-      grid-template-columns: 240px 1fr;
-      gap: 52px;
+      grid-template-columns: 240px minmax(0, 1fr) 310px;
+      grid-template-areas: "side main right";
+      gap: 44px;
+    }
+    .sidebar { grid-area: side; }
+    main { grid-area: main; min-width: 0; }
+
+    /* ========== RIGHT COLUMN: UPDATES ========== */
+    .rightbar { grid-area: right; position: sticky; top: 64px; align-self: start; margin-top: 24px; }
+    .rightbar section {
+      border: 1px solid var(--border); border-radius: 10px; background: var(--card);
+      padding: 18px 16px 10px; margin: 0;
+    }
+    .rightbar h2 { font-size: 20px; margin-bottom: 10px; }
+    .rightbar .scroll-box { max-height: calc(100vh - 170px); }
+    .rightbar .updates li { grid-template-columns: 1fr; gap: 6px; font-size: 14.5px; }
+    .rightbar .updates .date { width: fit-content; }
+    .update-photo { display: block; width: 100%; border-radius: 6px; margin-top: 8px; border: 1px solid var(--border); }
+    .award-photo { display: block; width: 100%; max-width: 560px; border-radius: 8px; margin-top: 10px; border: 1px solid var(--border); }
+    .photo-caption { font-size: 12.5px; color: var(--muted); margin-top: 4px; }
+
+    @media (max-width: 1200px) {
+      .layout { max-width: 1100px; grid-template-columns: 240px minmax(0, 1fr); grid-template-areas: "side right" "side main"; gap: 28px 52px; }
+      .sidebar { grid-row: 1 / span 2; }
+      .rightbar { position: static; margin-top: 0; }
+      .rightbar .scroll-box { max-height: 300px; }
     }
 
     /* ========== SIDEBAR ========== */
@@ -250,8 +274,8 @@
 
     /* ========== MOBILE ========== */
     @media (max-width: 860px) {
-      .layout { grid-template-columns: 1fr; gap: 28px; padding: 20px 16px; }
-      .sidebar { position: relative; top: 0; }
+      .layout { grid-template-columns: 1fr; grid-template-areas: "side" "right" "main"; gap: 28px; padding: 20px 16px; }
+      .sidebar { position: relative; top: 0; grid-row: auto; }
       .nav { display: flex; flex-wrap: wrap; justify-content: center; }
       .nav a { border-left: none; border-radius: 4px; }
       .cards { grid-template-columns: 1fr; }
@@ -381,31 +405,6 @@
           <span class="pill">IA digne de confiance</span>
           <span class="pill">Sécurité de l’IA</span>
         </div>
-      </div>
-    </section>
-
-    <!-- ===== UPDATES =====
-         To add an update: copy one <li>...</li> line, paste it at the TOP of the list,
-         and change the date and text. Do it in both the English and French lists.
-         Badge ideas: Certification, Contribution, Award, Project, Talk, News -->
-    <section id="updates">
-      <div class="en">
-        <h2>Updates</h2>
-        <div class="scroll-box"><ul class="updates">
-          <li class="flagged"><span><span class="flag">Open to work</span>Looking for AI/ML engineering roles in Montreal and Toronto. <a href="mailto:sayemomer@gmail.com">Get in touch</a>.</span></li>
-          <li><span class="date">Dec 2026</span><span><span class="badge">Certification</span>Earned <a href="https://www.deeplearning.ai/accomplishments/c15ed9c3-1779-453a-a215-6dc9212b80e7" target="_blank">Agent Harness Engineering</a> from DeepLearning.AI.<span class="ulinks"><a href="https://www.deeplearning.ai/accomplishments/c15ed9c3-1779-453a-a215-6dc9212b80e7" target="_blank">Show credential</a></span></span></li>
-          <li><span class="date">Mar 2026</span><span><span class="badge">Award</span>3rd place in the Beginner division at <a href="https://2026.athackctf.com/" target="_blank">@HACK 2026</a> with team WhatTheHack, and 9th of 120 teams overall.<span class="ulinks"><a href="https://2026.athackctf.com/" target="_blank">Event</a><a href="https://2026.athackctf.com/scoreboard.html" target="_blank">Scoreboard</a></span></span></li>
-          <li><span class="date">Jan 2026</span><span><span class="badge">Project</span>Built the <a href="https://devpost.com/software/ai-immigration-lawyer-agent" target="_blank">AI Immigration Lawyer Agent</a>, a multi-agent CrewAI system, at ConUHacks X.<span class="ulinks"><a href="https://devpost.com/software/ai-immigration-lawyer-agent" target="_blank">Devpost</a><a href="https://github.com/sayemomer" target="_blank">Code</a></span></span></li>
-        </ul></div>
-      </div>
-      <div class="fr" lang="fr">
-        <h2>Actualités</h2>
-        <div class="scroll-box"><ul class="updates">
-          <li class="flagged"><span><span class="flag">Disponible</span>À la recherche d’un poste en IA et en apprentissage automatique à Montréal ou à Toronto. <a href="mailto:sayemomer@gmail.com">Écrivez-moi</a>.</span></li>
-          <li><span class="date">déc. 2026</span><span><span class="badge">Certification</span>Obtention de la certification <a href="https://www.deeplearning.ai/accomplishments/c15ed9c3-1779-453a-a215-6dc9212b80e7" target="_blank">Agent Harness Engineering</a> de DeepLearning.AI.<span class="ulinks"><a href="https://www.deeplearning.ai/accomplishments/c15ed9c3-1779-453a-a215-6dc9212b80e7" target="_blank">Voir le certificat</a></span></span></li>
-          <li><span class="date">mars 2026</span><span><span class="badge">Prix</span>3<sup>e</sup> place dans la catégorie débutant à <a href="https://2026.athackctf.com/" target="_blank">@HACK 2026</a> avec l’équipe WhatTheHack, et 9<sup>e</sup> sur 120 équipes au classement général.<span class="ulinks"><a href="https://2026.athackctf.com/?lang=fr" target="_blank">Événement</a><a href="https://2026.athackctf.com/scoreboard.html" target="_blank">Classement</a></span></span></li>
-          <li><span class="date">janv. 2026</span><span><span class="badge">Projet</span>Conception de l’<a href="https://devpost.com/software/ai-immigration-lawyer-agent" target="_blank">AI Immigration Lawyer Agent</a>, un système multi-agents CrewAI, à ConUHacks X.<span class="ulinks"><a href="https://devpost.com/software/ai-immigration-lawyer-agent" target="_blank">Devpost</a><a href="https://github.com/sayemomer" target="_blank">Code</a></span></span></li>
-        </ul></div>
       </div>
     </section>
 
@@ -926,6 +925,8 @@
           <div class="item-head"><h3>@HACK 2026: 3rd place, Beginner division</h3><span class="when">Mar 2026</span></div>
           <div class="org">Team WhatTheHack · 9th of 120 teams overall · Concordia University, Montreal</div>
           <div class="links"><a href="https://2026.athackctf.com/" target="_blank">Event</a><a href="https://2026.athackctf.com/scoreboard.html" target="_blank">Scoreboard</a></div>
+          <img class="award-photo" src="athack-2026.jpg" alt="@HACK 2026 prize winners on stage at Concordia University" loading="lazy" />
+          <div class="photo-caption">@HACK 2026 prize winners on stage, Concordia University.</div>
         </div>
       </div>
       <div class="fr" lang="fr">
@@ -934,6 +935,8 @@
           <div class="item-head"><h3>@HACK 2026 : 3<sup>e</sup> place, catégorie débutant</h3><span class="when">mars 2026</span></div>
           <div class="org">Équipe WhatTheHack · 9<sup>e</sup> sur 120 équipes au classement général · Université Concordia, Montréal</div>
           <div class="links"><a href="https://2026.athackctf.com/?lang=fr" target="_blank">Événement</a><a href="https://2026.athackctf.com/scoreboard.html" target="_blank">Classement</a></div>
+          <img class="award-photo" src="athack-2026.jpg" alt="Les gagnants de @HACK 2026 sur scène à l’Université Concordia" loading="lazy" />
+          <div class="photo-caption">Les gagnants de @HACK 2026 sur scène, Université Concordia.</div>
         </div>
       </div>
     </section>
@@ -997,6 +1000,34 @@
       <a href="#about"><span class="en">Back to top ↑</span><span class="fr">Haut de page ↑</span></a>
     </footer>
   </main>
+
+  <!-- ================= RIGHT COLUMN ================= -->
+  <aside class="rightbar">
+    <!-- ===== UPDATES =====
+         To add an update: copy one <li>...</li> line, paste it at the TOP of the list,
+         and change the date and text. Do it in both the English and French lists.
+         Badge ideas: Certification, Contribution, Award, Project, Talk, News -->
+    <section id="updates">
+      <div class="en">
+        <h2>Updates</h2>
+        <div class="scroll-box"><ul class="updates">
+          <li class="flagged"><span><span class="flag">Open to work</span>Looking for AI/ML engineering roles in Montreal and Toronto. <a href="mailto:sayemomer@gmail.com">Get in touch</a>.</span></li>
+          <li><span class="date">Dec 2026</span><span><span class="badge">Certification</span>Earned <a href="https://www.deeplearning.ai/accomplishments/c15ed9c3-1779-453a-a215-6dc9212b80e7" target="_blank">Agent Harness Engineering</a> from DeepLearning.AI.<span class="ulinks"><a href="https://www.deeplearning.ai/accomplishments/c15ed9c3-1779-453a-a215-6dc9212b80e7" target="_blank">Show credential</a></span></span></li>
+          <li><span class="date">Mar 2026</span><span><span class="badge">Award</span>3rd place in the Beginner division at <a href="https://2026.athackctf.com/" target="_blank">@HACK 2026</a> with team WhatTheHack, and 9th of 120 teams overall.<span class="ulinks"><a href="https://2026.athackctf.com/" target="_blank">Event</a><a href="https://2026.athackctf.com/scoreboard.html" target="_blank">Scoreboard</a></span><a href="athack-2026.jpg" target="_blank"><img class="update-photo" src="athack-2026.jpg" alt="@HACK 2026 prize winners on stage at Concordia University" loading="lazy" /></a></span></li>
+          <li><span class="date">Jan 2026</span><span><span class="badge">Project</span>Built the <a href="https://devpost.com/software/ai-immigration-lawyer-agent" target="_blank">AI Immigration Lawyer Agent</a>, a multi-agent CrewAI system, at ConUHacks X.<span class="ulinks"><a href="https://devpost.com/software/ai-immigration-lawyer-agent" target="_blank">Devpost</a><a href="https://github.com/sayemomer" target="_blank">Code</a></span></span></li>
+        </ul></div>
+      </div>
+      <div class="fr" lang="fr">
+        <h2>Actualités</h2>
+        <div class="scroll-box"><ul class="updates">
+          <li class="flagged"><span><span class="flag">Disponible</span>À la recherche d’un poste en IA et en apprentissage automatique à Montréal ou à Toronto. <a href="mailto:sayemomer@gmail.com">Écrivez-moi</a>.</span></li>
+          <li><span class="date">déc. 2026</span><span><span class="badge">Certification</span>Obtention de la certification <a href="https://www.deeplearning.ai/accomplishments/c15ed9c3-1779-453a-a215-6dc9212b80e7" target="_blank">Agent Harness Engineering</a> de DeepLearning.AI.<span class="ulinks"><a href="https://www.deeplearning.ai/accomplishments/c15ed9c3-1779-453a-a215-6dc9212b80e7" target="_blank">Voir le certificat</a></span></span></li>
+          <li><span class="date">mars 2026</span><span><span class="badge">Prix</span>3<sup>e</sup> place dans la catégorie débutant à <a href="https://2026.athackctf.com/" target="_blank">@HACK 2026</a> avec l’équipe WhatTheHack, et 9<sup>e</sup> sur 120 équipes au classement général.<span class="ulinks"><a href="https://2026.athackctf.com/?lang=fr" target="_blank">Événement</a><a href="https://2026.athackctf.com/scoreboard.html" target="_blank">Classement</a></span><a href="athack-2026.jpg" target="_blank"><img class="update-photo" src="athack-2026.jpg" alt="Les gagnants de @HACK 2026 sur scène à l’Université Concordia" loading="lazy" /></a></span></li>
+          <li><span class="date">janv. 2026</span><span><span class="badge">Projet</span>Conception de l’<a href="https://devpost.com/software/ai-immigration-lawyer-agent" target="_blank">AI Immigration Lawyer Agent</a>, un système multi-agents CrewAI, à ConUHacks X.<span class="ulinks"><a href="https://devpost.com/software/ai-immigration-lawyer-agent" target="_blank">Devpost</a><a href="https://github.com/sayemomer" target="_blank">Code</a></span></span></li>
+        </ul></div>
+      </div>
+    </section>
+  </aside>
 </div>
 
 <script>

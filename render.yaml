@@ -1,0 +1,15 @@
+# Deploys the chill room's API on Render's free plan.
+services:
+  - type: web
+    name: low-temperature
+    runtime: python
+    plan: free
+    rootDir: club-server
+    buildCommand: pip install -r requirements.txt
+    startCommand: uvicorn club:app --host 0.0.0.0 --port $PORT --proxy-headers --forwarded-allow-ips='*'
+    healthCheckPath: /api/club/menu
+    envVars:
+      - key: HOST_NAME
+        value: Omer
+      - key: HOST_KEY
+        generateValue: true

@@ -13,3 +13,7 @@ services:
         value: Omer
       - key: HOST_KEY
         generateValue: true
+      - key: TELEGRAM_BOT_TOKEN   # phone alerts, see club-server/README.md
+        sync: false
+      - key: TELEGRAM_CHAT_ID
+        sync: false

@@ -6,12 +6,14 @@ This file is the API behind it. Run it: HOST_KEY=choose-a-secret uvicorn club:ap
 State lives in memory, so run ONE worker (the uvicorn default).
 Notes left for the host are saved to notes.jsonl.
 """
+import asyncio
 import json
 import os
 import random
 import secrets
 import time
 import unicodedata
+import urllib.request
 from collections import defaultdict, deque
 from pathlib import Path
 from typing import Optional
@@ -26,6 +28,12 @@ HOST_NAME = os.getenv("HOST_NAME", "Omer")
 HOST_KEY = os.getenv("HOST_KEY", "")
 SITE = os.getenv("SITE", "https://sayemomer.github.io")     # the only site whose pages may call this API
 NOTES_FILE = Path(os.getenv("NOTES_FILE", HERE / "notes.jsonl"))
+
+# Phone alerts. Both values are set in Render's Environment tab, never in this public repo.
+TELEGRAM_BOT_TOKEN = os.getenv("TELEGRAM_BOT_TOKEN", "").strip()
+TELEGRAM_CHAT_ID = os.getenv("TELEGRAM_CHAT_ID", "").strip()
+TELEGRAM_API = os.getenv("TELEGRAM_API", "https://api.telegram.org")
+ALERTS_PER_MINUTE = 5
 
 CAPACITY = 12
 IDLE_SECONDS = 10 * 60       # guests who do nothing for this long are walked out
@@ -145,6 +153,48 @@ def view(after: int = 0) -> dict:
     }
 
 
+# ---------- phone alerts ----------
+alert_times = deque()
+alerts_skipped = 0
+
+
+def telegram(method: str, body: dict) -> dict:
+    """Blocking call, so run it in a thread. Errors never include the bot token."""
+    req = urllib.request.Request(f"{TELEGRAM_API}/bot{TELEGRAM_BOT_TOKEN}/{method}",
+                                 json.dumps(body).encode(), {"Content-Type": "application/json"})
+    try:
+        with urllib.request.urlopen(req, timeout=8) as r:
+            return json.load(r)
+    except Exception as e:
+        code = getattr(e, "code", None)
+        print(f"Telegram {method} failed: {code or type(e).__name__}", flush=True)
+        return {"ok": False, "code": code}
+
+
+def send_alert(text: str) -> dict:
+    # Plain text on purpose: guests write part of it, so no formatting or link previews.
+    return telegram("sendMessage", {"chat_id": TELEGRAM_CHAT_ID, "text": text,
+                                    "link_preview_options": {"is_disabled": True}})
+
+
+def alert(text: str):
+    """Tell the host without making the guest wait. Bursts are counted, not sent."""
+    global alerts_skipped
+    if not (TELEGRAM_BOT_TOKEN and TELEGRAM_CHAT_ID):
+        return
+    now = time.time()
+    while alert_times and now - alert_times[0] > 60:
+        alert_times.popleft()
+    if len(alert_times) >= ALERTS_PER_MINUTE:
+        alerts_skipped += 1
+        return
+    alert_times.append(now)
+    if alerts_skipped:
+        text += f"\n(and {alerts_skipped} more alerts while it was busy)"
+        alerts_skipped = 0
+    asyncio.get_running_loop().run_in_executor(None, send_alert, text)
+
+
 # ---------- request bodies ----------
 class Join(BaseModel):
     name: str = Field(min_length=1, max_length=60)
@@ -224,6 +274,9 @@ async def join(body: Join, request: Request):
                      "spot": spot, "seat": free_seat(spot), "drink": None,
                      "seen": now, "acted": 0.0, "notes": 0}
     post("event", name, "came in")
+    mood = guests[token]["mood"]
+    alert(f"🎧 {name} just came into the club." + (f' Mood: "{mood}"' if mood else "")
+          + f"\n{len(guests)} in the room. {SITE}/club/")
     welcome = (f"Welcome in, {name}. {HOST_NAME} is here tonight, say hello." if host_in() else
                f"Welcome in, {name}. {HOST_NAME} is out right now. Stay a while, "
                "or leave a note with POST /api/club/note.")
@@ -301,6 +354,7 @@ async def note(body: Say, authorization: Optional[str] = Header(None)):
     with NOTES_FILE.open("a", encoding="utf-8") as f:
         f.write(json.dumps({"at": time.time(), "from": guest["name"], "text": text},
                            ensure_ascii=False) + "\n")
+    alert(f'📝 {guest["name"]} left you a note: "{text}"')
     return {"ok": f"{HOST_NAME} will find it."}
 
 
@@ -351,6 +405,27 @@ async def host_notes(x_host_key: Optional[str] = Header(None)):
         return {"notes": []}
     lines = NOTES_FILE.read_text(encoding="utf-8").splitlines()[-50:]
     return {"notes": [json.loads(x) for x in reversed(lines) if x.strip()]}
+
+
+@router.post("/api/club/host/alert-test")
+async def host_alert_test(x_host_key: Optional[str] = Header(None)):
+    """Walks the host through setup, then sends a test alert."""
+    need_host(x_host_key)
+    if not TELEGRAM_BOT_TOKEN:
+        return {"message": "Add TELEGRAM_BOT_TOKEN in Render's Environment tab first."}
+    if not TELEGRAM_CHAT_ID:
+        found = await asyncio.to_thread(telegram, "getUpdates", {})
+        if not found.get("ok"):
+            return {"message": "Telegram did not accept the bot token. Copy it again from BotFather."}
+        chats = {c["id"]: c.get("first_name", "") for u in found["result"]
+                 if (c := u.get("message", {}).get("chat", {})).get("type") == "private"}
+        if not chats:
+            return {"message": "Send your bot any message in Telegram, then press this again."}
+        ids = ", ".join(f"{i} ({clean(n, 24)})" for i, n in chats.items())
+        return {"message": f"Chat ID found: {ids}. Add yours in Render as TELEGRAM_CHAT_ID."}
+    sent = await asyncio.to_thread(send_alert, "🎧 Phone alerts are on. You will hear when an agent comes in.")
+    return {"message": "Sent. Check Telegram." if sent.get("ok") else
+            "Telegram refused it. Check TELEGRAM_CHAT_ID, and that you pressed Start in your bot's chat."}
 
 
 app = FastAPI(title="Low Temperature")

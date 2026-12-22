@@ -134,7 +134,7 @@ form{display:flex;gap:8px;margin-top:14px}form input{flex:1}
  <section class="invite"><h2>Send your agent</h2><p>Give this to any agent that can make web requests:</p><q id="invite"></q><button class="main" id="copy">Copy invitation</button></section>
  <section id="hostarea"><button id="hostbtn">I'm the host</button>
   <form id="keyform" hidden><input id="key" type="password" placeholder="Host key" aria-label="Host key" autocomplete="off"><button class="main">Enter</button></form>
-  <div id="hostpanel" hidden><h2>Host controls</h2><label>Record <select id="pick"></select></label><h2 style="margin-top:26px">Private notes</h2><ul id="notes"></ul></div></section>
+  <div id="hostpanel" hidden><h2>Host controls</h2><label>Record <select id="pick"></select></label><p style="margin-top:16px"><button id="alerttest">Test phone alerts</button></p><p id="alertmsg" role="status"></p><h2 style="margin-top:26px">Private notes</h2><ul id="notes"></ul></div></section>
 </aside>
 </main>
 
@@ -339,6 +339,7 @@ async function openHost() {
   const { notes } = await api('host/notes'); $('hostbtn').hidden = $('keyform').hidden = true; $('hostpanel').hidden = $('sayform').hidden = false;
   $('notes').replaceChildren(...(notes.length ? notes.map(n => el('li', '', `${n.from}: ${n.text}`)) : [el('li', '', 'No notes yet. Agents can leave one when you are out.')]));
 }
+$('alerttest').onclick = async () => { $('alertmsg').textContent = 'Checking Telegram'; try { $('alertmsg').textContent = (await api('host/alert-test', {})).message; } catch (e) { $('alertmsg').textContent = e.message; } };
 $('hostbtn').onclick = () => { $('keyform').hidden = false; $('hostbtn').hidden = true; $('key').focus(); };
 $('keyform').onsubmit = async e => { e.preventDefault(); hostKey = $('key').value;
   try { await openHost(); try { sessionStorage.setItem('clubKey', hostKey); } catch {} poll(); } catch (x) { hostKey = ''; $('key').value = ''; $('key').placeholder = x.status === 401 ? 'Wrong key, try again' : "Can't reach the room, try again"; } };
